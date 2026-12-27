@@ -1,0 +1,112 @@
+# C-Host · Guida all’uso
+
+[Deutsch](README.md) · [English](README.en.md) · [Español](README.es.md) · **Italiano**
+
+**Firmware 0.2.186** · [SilentServer](https://silentserver.eu/chost/)
+
+C-Host apre la lobby di Carrera HYBRID e registra i tempi sul giro. Guidi l’auto con l’app Carrera e gestisci la gara dal browser di uno smartphone, un tablet o un computer.
+
+[Configurazione](#configurazione) · [Prima gara](#prima-gara) · [Formati e classifica](#formati-e-classifica) · [Pista e settori](#pista-e-settori) · [Auto e soste ai box](#auto-e-soste-ai-box) · [Durante la gara](#durante-la-gara) · [Cronometraggio e gare online](#cronometraggio-e-gare-online) · [Risultati e aggiornamenti](#risultati-e-aggiornamenti) · [Assistenza](#assistenza)
+
+## Configurazione
+
+**Hai già configurato C-Host?** Collegati alla stessa rete del dispositivo. Apri nel browser l’indirizzo indicato durante la configurazione e aggiungilo ai preferiti. In alto trovi la versione del firmware installato e il selettore della lingua.
+
+1. Per la prima installazione, collega un ESP32 compatibile (per esempio un ESP32-C5 con 8 MB di memoria flash) al computer con un cavo USB per dati. Apri il [programma di installazione](https://silentserver.eu/chost/) in un browser compatibile con Web Serial, come Chrome o Edge. Accedi a SilentServer e accetta le condizioni d’uso.
+2. Per un dispositivo nuovo, scegli la configurazione iniziale (**Neu einrichten** in tedesco). Autorizza l’accesso alla porta USB, controlla il dispositivo rilevato e segui le istruzioni. Lascia collegato C-Host fino alla conferma dell’avvio.
+3. Scegli la rete di casa o del club, inserisci la password Wi-Fi e apri l’indirizzo indicato. Collega i telefoni dei piloti alla stessa rete locale.
+4. Per proteggere il pannello di controllo, apri **Wi-Fi** e seleziona **Gestisci password dell’host**. In **Dati del club** puoi dare alla lobby locale un nome facile da riconoscere.
+
+Se nessuna rete salvata è disponibile, C-Host crea una rete di configurazione. In un ambiente fidato, collegati a `Carrera-Host-…` e apri `http://192.168.4.1`. Configura il Wi-Fi, poi torna alla rete scelta.
+
+## Prima gara
+
+Per una prova di tre giri servono C-Host, l’app e almeno un’auto pronta a correre.
+
+1. Per ora lascia vuota la lobby. In **Modalità operativa**, scegli **Modalità autonoma**. Il cambio di modalità riavvia C-Host.
+2. Apri **Pista**, scegli **Pista modulare**, inserisci il codice del circuito e premi **Salva**. Per un solo traguardo su un tappeto, scegli **Pista libera** con un solo riferimento per giro.
+3. In **Impostazioni di gara**, scegli **Gara con partenza autorizzata** e **Gara a giri**. Imposta tre giri e salva.
+4. Premi **Apri lobby** se la lobby è chiusa. Nell’app Carrera, entra in gara selezionando la lobby o inserendo il **RaceCode** mostrato da C-Host. Ogni pilota sceglie la propria auto e conferma di essere pronto.
+5. Controlla piloti e auto in **Direzione gara**. Per modificare la griglia, usa ↑ e ↓ in **Monitor di gara**. Poi premi **Autorizza la partenza** nella direzione gara. Tutte le auto partecipanti devono essere pronte.
+6. Segui la gara in **Monitor di gara**. Alla fine, apri **Sessioni** per vedere i risultati.
+
+> **Attenzione** · **Chiudi lobby** scollega i piloti. Termina la sessione prima di svuotare la lobby per modificare le impostazioni.
+
+## Formati e classifica
+
+| Procedura di partenza | Quando usarla |
+| --- | --- |
+| **Allenamento · partenza libera** | I piloti possono partire in modo indipendente. Conta il giro valido più veloce, inclusa l’eventuale penalità di quel giro. |
+| **Gara con partenza autorizzata** | Tutti partono insieme. Scegli un numero di giri o una durata in minuti interi. Puoi aggiungere anche avversari controllati dall’app. |
+| **Gara · partenze individuali** | Ogni pilota parte dopo aver confermato di essere pronto e collegato la propria auto. Riceve un risultato individuale. |
+
+In gara conta prima di tutto il numero di giri validi. Il giro più veloce da solo non determina il vincitore. Il primo passaggio sul traguardo può far partire il cronometro. Controlla i giri conteggiati sul monitor.
+
+In una gara a tempo può ancora contare il giro iniziato prima dello scadere del tempo. Attendi che le auto segnalino l’arrivo. Se la direzione gara esterna termina subito la sessione, i giri comunicati in seguito non contano più.
+
+**Esempio di Gran Premio** · Organizza Q1, Q2 e Q3 in sessioni separate. Per ciascuna scegli **Gara a tempo** di uno o due minuti. Usa il cronometraggio esterno per classificare le auto in base al miglior giro valido di ogni sessione e gestire le eliminazioni. Aggiorna i partecipanti prima di ogni partenza. Per la finale rientrano tutti. Ordina la griglia sul monitor prima di autorizzare la partenza. C-Host non gestisce ancora automaticamente le qualifiche a eliminazione né permette di importare la griglia.
+
+## Pista e settori
+
+Inserisci i tratti nel senso di marcia. `3db3da` indica tre curve a destra, un rettilineo, tre curve a destra e il traguardo. Il numero prima di una lettera indica quante volte ripetere il tratto. Puoi anche inserire i numeri dei moduli separati da virgole o scegliere **Aggiungi un tratto di pista**.
+
+| Codice | Numero | Tratto di pista |
+| --- | ---: | --- |
+| `a` | 1 | Partenza/arrivo |
+| `b` | 2 | Rettilineo |
+| `c` | 3 | Curva a sinistra di 60° |
+| `d` | 4 | Curva a destra di 60° |
+| `e` | 5 | Tornante a sinistra (180°) |
+| `f` | 6 | Tornante a destra (180°) |
+| `g` | 14 | Ingresso box |
+| `h` | 8 | Curva lunga a sinistra di 30° |
+| `i` | 9 | Curva lunga a destra di 30° |
+| `j` | 10 | Chicane |
+| `k` | 12 | Curva corta a sinistra di 30° |
+| `l` | 13 | Curva corta a destra di 30° |
+| `m` | 15 | Uscita box |
+| `n` | 17 | Tratto di pulizia |
+
+Per la corsia box usa `gm` oppure `14,15`. Controlla l’anteprima. Per rilevare un tempo intermedio, tocca il tratto sulla mappa e salva la pista con i punti di cronometraggio. Il traguardo è incluso automaticamente.
+
+Sulla pista libera conta tutti i riferimenti, incluso il traguardo. L’uso di più riferimenti e la distanza minima sono sperimentali. Un tempo minimo di zero disattiva il filtro. Se un’auto passa troppo presto, il cronometro continua fino al successivo passaggio valido.
+
+## Auto e soste ai box
+
+- **Guida** · In **Impostazioni di guida**, configura la modalità di guida, gli aiuti e i consumi. Con **Consenti impostazioni di guida individuali**, i piloti possono configurare l’auto nell’app. Un profilo caricato diventa attivo quando premi **Salva**. Se modifichi e salvi le impostazioni di guida, i piloti vengono scollegati. Possono rientrare subito.
+- **Avversari automatici** · Prima di autorizzare la partenza, apri **NPC** sul C-Host che ha creato la lobby. Seleziona un telefono collegato, un’auto libera e un avversario. Ripeti per ogni altra auto. Il telefono controlla gli avversari e deve restare collegato. [Il numero dipende dal telefono](https://carrera-toys.com/pages/hybrid-overview). Puoi salvare le assegnazioni in un profilo.
+- **Box** · Per gli avversari automatici servono la corsia box, un firmware dell’auto compatibile e l’usura degli pneumatici o il consumo di carburante attivi. L’[app Carrera](https://carrera-toys.com/pages/hybrid-app) gestisce le soste e le blocca in regime di bandiera gialla. La direzione gara esterna può impostare i consumi, ma non ordinare una singola sosta.
+
+Se sei l’unico pilota umano e vieni eliminato, lascia il telefono collegato. Un’auto partita con un identificativo valido può comparire nel risultato di una gara a tempo con zero giri. Se l’app non segnala che l’auto ha terminato la gara, C-Host rimane in attesa. Prova questa situazione con il tuo telefono prima dell’evento.
+
+## Durante la gara
+
+Premi **Bandiera gialla** in **Monitor di gara**. Il cronometro di gara continua a scorrere. Con **Revoca la bandiera gialla** la gara riprende subito oppure dopo il semaforo di ripartenza. Configura il semaforo in **Impostazioni di gara** prima della gara.
+
+In **Audio** puoi provare la voce, gli annunci e i segnali acustici. Premi **Attiva l’audio** sul dispositivo che deve riprodurli. Se il browser blocca l’audio, premi **Consenti l’audio**. Una prova audio da sola non attiva gli annunci in diretta.
+
+## Cronometraggio e gare online
+
+- **Cronometraggio locale** · In **Modalità autonoma**, C-Host registra i giri e calcola i risultati.
+- **Bluetooth** · La modalità **Spira di cronometraggio Bluetooth** invia i passaggi sul traguardo e ai settori a un sistema compatibile. L’app Carrera funziona in modalità allenamento con 999 giri. In **Bluetooth** trovi il nome del dispositivo.
+- **Cronometraggio esterno** · Scegli **Cronometraggio esterno** e collega il sistema autorizzato tramite l’indirizzo indicato. Per avviare e gestire le gare serve il permesso di direzione gara. [Guida per sviluppatori](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.it.md)
+- **Più sedi** · In **Multigiocatore online** premi **Crea stanza** e poi **Copia invito**. Invia in privato l’invito completo al responsabile dell’altra sede, che lo incolla nel proprio C-Host e preme **Connetti**. Ogni telefono rimane collegato al proprio host locale. Il RaceCode vale solo sulla rete locale. L’host che ha creato la stanza dirige e registra la gara.
+
+Prima di cambiare modalità, termina la sessione, svuota la lobby, scollega gli host online e attendi la fine del salvataggio.
+
+## Risultati e aggiornamenti
+
+Apri una sessione conclusa in **Sessioni** per consultare giri, tempi migliori e penalità. Scegli **Scarica CSV** per analizzare i dati. **Salva come PDF** apre la finestra di stampa del browser. Scegli PDF come destinazione. Dopo la conferma, **Elimina copia locale** elimina il file da C-Host. Una copia già archiviata su NanoTimer rimane disponibile.
+
+Premi **Aggiornamento** quando l’host è libero. Lascialo acceso durante l’installazione e il riavvio. Controlla poi la versione del firmware in alto. Per la manutenzione tramite USB, apri il [programma di installazione](https://silentserver.eu/chost/).
+
+## Assistenza
+
+| Problema | Cosa controllare |
+| --- | --- |
+| La pagina dell’host non si apre | Leggi l’indirizzo IP attuale nella gestione tramite USB e aprilo dalla stessa rete. |
+| L’app non trova la lobby | La lobby è aperta? I dispositivi della rete Wi-Fi possono comunicare fra loro? Controlla il permesso dell’app per la rete locale e prova il RaceCode. |
+| La partenza è in attesa | Verifica l’autorizzazione alla partenza, la conferma dei piloti e il collegamento di tutte le auto, inclusi gli avversari automatici. |
+| NPC è disattivato | Scegli una gara con partenza autorizzata prima di entrare nella lobby. Collega un telefono con un’auto libera. |
+| L’host sta ancora salvando | Quando il pulsante torna disponibile, premi di nuovo Avvia. I comandi bloccati non vengono eseguiti in seguito. |
+| Hai dimenticato la password dell’host | Collega C-Host tramite USB e conferma la reimpostazione della password nella gestione del dispositivo. |
