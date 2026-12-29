@@ -96,6 +96,8 @@ In **Audio** puoi provare la voce, gli annunci e i segnali acustici. Premi **Att
 
 Puoi collegare un solo semaforo C5 alla volta. I tempi indicati misurano la risposta via Wi-Fi. Non indicano quando il cambio di colore diventa visibile.
 
+**Costruire un semaforo** · [Comandi e risposte UDP](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.it.md) · [Esempio per ESP32](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/ChostAmpel/ChostAmpel.ino)
+
 Collega il C-Host e il C5 Ampel alla stessa rete domestica fidata. Apri `/track-light` sul C-Host. Inserisci l’indirizzo del C-Host indicato nella pagina in **WLAN → C-Host · Startampel** sul C5 Ampel. Salva l’indirizzo IPv4 del C5 Ampel sul C-Host. Entrambi i dispositivi conservano le impostazioni. Se il router cambia un indirizzo, aggiornalo sull’altro dispositivo. Per disattivare il collegamento salva il campo vuoto.
 
 Con la lobby vuota, apri **Cronometraggio → WLAN-Startampel** e seleziona **Rot → Gelb → Grün testen** per provare rosso, giallo e verde. Il test termina sul verde. Premi **Aus** per spegnere la luce. La prima luce RGB Tuya 3.5 con il ruolo **Startampel** mostra rosso, giallo e verde al 50% di luminosità. Resta rossa durante entrambe le fasi rosse e si spegne dopo il verde. Con la bandiera gialla rimane gialla fino alla ripresa della gara. I tempi indicati includono la risposta. Il C-Host determina l’istante della partenza.

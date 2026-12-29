@@ -96,6 +96,8 @@ Unter **Audio** kannst du Stimme, Ansagen und Signaltöne testen. Tippe auf dem 
 
 Du kannst eine C5 Ampel gleichzeitig verbinden. Die angezeigten Zeiten messen die Rückmeldung über WLAN. Wann die Leuchte sichtbar umschaltet, lässt sich daran nicht ablesen.
 
+**Eigene Ampel bauen** · [JSON-Befehle und Antworten](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/WLAN-STARTAMPEL.md) · [ESP32-Beispiel](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/ChostAmpel/ChostAmpel.ino)
+
 Der C-Host und die C5 Ampel müssen im selben vertrauenswürdigen Heimnetz sein. Öffne am C-Host `/track-light`. Trage die dort angezeigte C-Host-Adresse auf der C5 Ampel unter **WLAN → C-Host · Startampel** ein. Speichere dann am C-Host die IPv4-Adresse der Ampel. Beide Geräte merken sich die Zuordnung. Ändert der Router eine Adresse, passe sie am jeweils anderen Gerät an. Ein leeres Adressfeld schaltet die Verbindung ab.
 
 Öffne **Zeitnahme → WLAN-Startampel** und wähle bei leerer Lobby **Rot → Gelb → Grün testen**. Der Test endet mit Grün. Mit **Aus** schaltest du die Leiste aus. Die erste Tuya-3.5-Farbleuchte mit der Rolle **Startampel** zeigt Rot, Gelb und Grün bei 50 % Helligkeit. Beide roten Startphasen bleiben durchgehend rot. Nach Grün erlischt die Leiste. Eine gelbe Flagge hält sie bis zur Freigabe gelb. Die angezeigten Zeiten schließen die jeweilige Rückmeldung ein. Maßgeblich für den Start bleibt der C-Host.

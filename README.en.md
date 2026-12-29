@@ -96,6 +96,8 @@ In **Audio**, test the voice, announcements and tones. On the device that should
 
 You can connect one C5 start light unit at a time. The times shown measure the Wi-Fi response. They do not tell you when the light visibly changes colour.
 
+**Build your own lights** · [UDP commands and replies](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.en.md) · [ESP32 example](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/ChostAmpel/ChostAmpel.ino)
+
 Connect the C-Host and the C5 Ampel to the same trusted home network. Open `/track-light` on the C-Host. Enter the displayed C-Host address under **WLAN → C-Host · Startampel** on the C5 Ampel. Save the C5 Ampel’s IPv4 address on the C-Host. Both devices remember the settings. If the router changes an address, update it on the other device. Save an empty address to disable the connection.
 
 Under **Timing → WLAN-Startampel**, select **Rot → Gelb → Grün testen** with the lobby empty to test red, yellow and green. The test stops on green. Select **Aus** to turn the light off. The first Tuya 3.5 RGB light assigned to **Startampel** shows red, yellow and green at 50% brightness. It stays red across both red stages and turns off after green. A yellow flag keeps it yellow until racing resumes. The times shown include the replies. The C-Host determines the actual start.
