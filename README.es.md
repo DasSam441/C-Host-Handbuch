@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · **Español** · [Italiano](README.it.md)
 
-**Firmware 0.2.186** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host abre la sala de Carrera HYBRID y registra los tiempos por vuelta. Conduces el coche desde la aplicación de Carrera y diriges la carrera desde el navegador de un móvil, una tableta o un ordenador.
 
@@ -17,7 +17,11 @@ C-Host abre la sala de Carrera HYBRID y registra los tiempos por vuelta. Conduce
 3. Elige la red de casa o del club, introduce la contraseña de Wi-Fi y abre la dirección indicada. Conecta los móviles a la misma red local.
 4. Para proteger el panel de control, abre **Wi-Fi** y selecciona **Gestionar la contraseña del host**. En **Datos del club** puedes dar a la sala local un nombre fácil de reconocer.
 
-Si ninguna red guardada está disponible, C-Host crea una red de configuración. En un entorno de confianza, conéctate a `Carrera-Host-…` y abre `http://192.168.4.1`. Configura la conexión Wi-Fi y vuelve a la red elegida.
+Si ninguna red guardada está disponible, C-Host crea una red de configuración. En un entorno de confianza, conéctate a `Carrera-Host-…` y abre `http://192.168.4.1`.
+
+Elige tu red Wi-Fi o escribe el **Nombre de la red** a mano. Si la búsqueda falla o no encuentra redes, el host la repite una vez automáticamente. Pulsa **Volver a buscar** para actualizar la lista. Si eliges otra red, se borra la contraseña del formulario.
+
+Para una red protegida, introduce la **Contraseña de la red Wi-Fi**. Para una red abierta, marca **Red abierta sin contraseña**. Esta opción se marca automáticamente al elegir una red abierta de la lista. La contraseña del host es independiente. Pulsa **Conectar** y vuelve a la red elegida cuando se confirme la conexión.
 
 ## Primera carrera
 
@@ -38,7 +42,10 @@ Para probar una carrera de tres vueltas necesitas C-Host, la aplicación y al me
 | --- | --- |
 | **Entrenamiento · salida libre** | Los pilotos empiezan de forma independiente. Cuenta la vuelta válida más rápida, incluida la penalización de esa vuelta. |
 | **Carrera con salida autorizada** | Todos salen a la vez. Elige un número de vueltas o una duración en minutos enteros. También puedes añadir rivales controlados por la aplicación. |
+| **Carrera · Salida automática cuando todos estén listos** | Para carreras por vueltas o por tiempo con salida conjunta sin autorización manual. |
 | **Carrera · salidas individuales** | Cada piloto empieza tras confirmar que está listo y conectar su coche. Recibe su propio resultado. |
+
+Con la sala vacía, elige la salida automática en **Ajustes de carrera → Procedimiento de salida** y guarda los cambios. Espera a que entren todos los pilotos previstos antes de indicar que estás listo. La formación de la parrilla comienza cuando todos los presentes están listos. Basta con un piloto. Quien sale de la sala deja de contar. Tanto en pista modular como en pista libre, todos los coches deben confirmar que están listos. El reloj arranca con la luz verde o, si el semáforo está desactivado, con la última confirmación.
 
 En una carrera cuenta primero el número de vueltas válidas. La vuelta rápida por sí sola no determina el ganador. El primer paso por meta puede marcar el inicio del cronometraje. Comprueba las vueltas contabilizadas en el monitor.
 
@@ -85,14 +92,42 @@ Pulsa **Bandera amarilla** en **Monitor de carrera**. El reloj sigue corriendo. 
 
 En **Audio** puedes probar la voz, los avisos y los tonos. Pulsa **Activar sonido** en el dispositivo que vaya a reproducirlos. Si el navegador bloquea el audio, pulsa **Permitir sonido**. Una prueba de sonido por sí sola no activa los avisos en directo.
 
+### Semáforo wifi
+
+Puedes conectar un solo semáforo C5 a la vez. Los tiempos indicados miden la respuesta por wifi. No indican cuándo se ve el cambio de color.
+
+Conecta el C-Host y el C5 Ampel a la misma red doméstica de confianza. Abre `/track-light` en el C-Host. Introduce la dirección del C-Host que aparece en esa página en **WLAN → C-Host · Startampel** del C5 Ampel. Guarda la dirección IPv4 del C5 Ampel en el C-Host. Ambos dispositivos conservan los ajustes. Si el router cambia una dirección, actualízala en el otro dispositivo. Para desactivar la conexión, guarda el campo vacío.
+
+Con la sala vacía, abre **Cronometraje → WLAN-Startampel** y pulsa **Rot → Gelb → Grün testen** para probar el rojo, el amarillo y el verde. La prueba termina en verde. Pulsa **Aus** para apagar la luz. La primera luz RGB Tuya 3.5 con la función **Startampel** muestra rojo, amarillo y verde al 50 % de brillo. Se mantiene roja durante las dos fases rojas y se apaga después del verde. Con bandera amarilla permanece amarilla hasta que se reanuda la carrera. Los tiempos incluyen la respuesta. El C-Host determina el momento de la salida.
+
+**Schnelltest · 100 ms** envía una sola secuencia de rojo, amarillo y verde a intervalos de 100 ms tras conectar. Cada color se envía sin esperar la respuesta anterior. Un guion indica que la confirmación seguía pendiente al cambiar de color. La prueba no cambia los tiempos de carrera.
+
 ## Cronometraje y carreras en línea
 
 - **Cronometraje local** · En **Modo autónomo**, C-Host registra las vueltas y calcula los resultados.
-- **Bluetooth** · El modo **Bucle de cronometraje Bluetooth** envía los pasos por meta y por sectores a un sistema compatible. La aplicación de Carrera funciona en entrenamiento de 999 vueltas. En **Bluetooth** encontrarás el nombre del dispositivo.
+- **Bluetooth** · El modo **Bucle de cronometraje Bluetooth** envía los pasos por meta y por sectores a un sistema compatible. Por defecto, la aplicación de Carrera funciona en entrenamiento de 999 vueltas. En **Bluetooth** encontrarás el nombre del dispositivo.
 - **Cronometraje externo** · Elige **Cronometraje externo** y conecta el sistema autorizado con la dirección indicada. Para iniciar y controlar carreras necesitas permiso de dirección de carrera. [Guía para desarrolladores](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.es.md)
 - **Varias sedes** · En **Multijugador en línea**, pulsa **Crear sala** y después **Copiar invitación**. Envía la invitación completa en privado a quien dirige la otra sede. Esa persona debe pegarla en su C-Host y pulsar **Conectar**. Cada móvil sigue conectado al host local. El RaceCode solo sirve en la red local. El host que creó la sala en línea dirige y registra la carrera.
 
 Antes de cambiar de modo, termina la sesión, vacía la sala, desconecta los hosts en línea y espera a que se guarden los datos.
+
+### SmartRace en la red wifi local
+
+Experimental. Aún falta comprobar si la aplicación SmartRace envía el formato de carrera a tiempo para la sala automática. Comprueba la recepción antes de la primera carrera.
+
+1. Selecciona **Bucle de cronometraje Bluetooth** y abre **Cronometraje → SmartRace**. Activa SmartRace con la sala vacía. En Conexión de SmartRace elige Mini Race Challenge y reinicia la aplicación. Si hace falta, cambia el nombre Bluetooth del host a «MRC chost». Asigna los coches a los mandos.
+2. Muestra la dirección privada del host y cópiala en la [interfaz de datos de SmartRace](https://www.smartrace.de/anleitung/datenschnittstelle/). Activa Evento. Necesitas SmartRace Champions Club y la misma red wifi local. Comparte la dirección solo con tu dispositivo SmartRace. Vuelve a copiarla si cambia la IP del host.
+3. Abre una vez la sala vacía en el host. Elige **Sala automática desde SmartRace** y **Activar la sala automática**. Confirma el formato en SmartRace. Espera antes de pulsar START. Los pilotos verán la sala correspondiente en Carrera HYBRID cuando llegue el formato.
+4. Comprueba el número de pilotos. Pueden entrar más aunque el primero ya esté listo. Pulsa START en SmartRace cuando estén todos los pilotos previstos y el host indique que están listos y que hay conexión Bluetooth. La cuenta atrás cierra la entrada. El host da la salida con la luz verde. SmartRace puede iniciar el semáforo independientemente del host.
+5. Una pausa activa la bandera amarilla. El reloj de Carrera sigue corriendo. Si ya había una bandera amarilla local, sigue activa al reanudar. Cuando termine la prueba y salgan los pilotos, el host esperará automáticamente la siguiente. Para entrenar libremente, elige **Desactivar la sala automática**. Al confirmar se desconectan todos los pilotos. Reiniciar, cerrar la sala o perder la conexión wifi desactiva el modo automático. **Desactivar SmartRace** invalida la dirección.
+
+**Si el formato llega tarde**, termina el intento en SmartRace. Una cuenta atrás prematura bloquea la salida aunque los pilotos estén listos durante el semáforo. Desactiva la sala automática, selecciona las vueltas, la duración en segundos o la clasificación y pulsa **Preparar prueba**. La selección manual es válida durante 15 minutos para una sola prueba. SmartRace debe enviar el formato correcto antes de la luz verde.
+
+**Comprobar la recepción de SmartRace** muestra los ocho últimos avisos desde la activación o el reinicio. Prueba con la sala abierta y vacía y el modo automático desactivado. Inicia y termina una carrera solo en SmartRace. Comprueba que el formato (event.start) llegue al confirmar, antes de la cuenta atrás (starting). «Solo recibido» es correcto en esta prueba. Comprueba el Bluetooth por separado con un paso por meta durante el entrenamiento.
+
+Si aparece un aviso de Bluetooth, comprueba la conexión con el lector de cronometraje. Si se pierde la salida o la señal de salida llega con más de cinco segundos de retraso, cierra la prueba y vuelve a prepararla. Comprueba la hora en ambos dispositivos.
+
+En entrenamiento y clasificación cuenta la mejor vuelta válida con su penalización. El primer paso establece la referencia. Las posiciones cambian a partir de la primera vuelta válida. SmartRace calcula los resultados a partir de los pasos Bluetooth. Las demoras, penalizaciones e interrupciones pueden producir resultados distintos. No se han configurado puntos de control adicionales de SmartRace.
 
 ## Resultados y actualizaciones
 
@@ -106,7 +141,7 @@ Pulsa **Actualización** cuando el host esté libre. Déjalo encendido durante l
 | --- | --- |
 | No se abre la página del host | Consulta la dirección IP actual en la gestión por USB y ábrela desde la misma red. |
 | La aplicación no encuentra la sala | ¿Está abierta? ¿Pueden comunicarse los dispositivos de la red Wi-Fi? Comprueba el permiso de red local de la aplicación y prueba el RaceCode. |
-| La salida sigue en espera | Revisa la autorización de salida, la confirmación de cada piloto y la conexión de todos los coches, incluidos los rivales automáticos. |
+| La salida sigue en espera | Comprueba que todos los pilotos estén listos y todos los coches estén conectados. En «Carrera con salida autorizada», la dirección de carrera también debe autorizar la salida. |
 | NPC aparece desactivado | Elige una carrera con salida autorizada antes de unirte. Conecta un móvil con un coche libre. |
 | El host sigue guardando datos | Espera a que se active el botón y pulsa de nuevo Iniciar. Las pulsaciones bloqueadas no se guardan. |
 | Has olvidado la contraseña del host | Conecta C-Host por USB y confirma el restablecimiento de la contraseña del host en la gestión del dispositivo. |

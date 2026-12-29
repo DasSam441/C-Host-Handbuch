@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English** · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.186** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host opens a Carrera HYBRID lobby and records lap times. Drive your car with the Carrera app. Use a browser on a phone, tablet or computer to run the race.
 
@@ -17,7 +17,11 @@ C-Host opens a Carrera HYBRID lobby and records lap times. Drive your car with t
 3. Choose your home or club network, enter the Wi-Fi password and open the address shown. Connect the drivers’ phones to the same local network.
 4. To protect the control panel, open **Wi-Fi** and select **Manage host password**. In **Club details** you can give your local lobby a name that drivers will recognise.
 
-If no saved network is available, C-Host creates a setup network. In a trusted location, join `Carrera-Host-…` and open `http://192.168.4.1`. Set up Wi-Fi, then switch back to the network you chose.
+If no saved network is available, C-Host creates a setup network. In a trusted location, join `Carrera-Host-…` and open `http://192.168.4.1`.
+
+Select your Wi-Fi network or enter the **Network name** manually. If the scan fails or finds no networks, the host automatically tries again once. Use **Scan again** to refresh the list. Selecting a different network clears the password field.
+
+For a protected network, enter the **Wi-Fi password**. For an open network, select **Open network without a password**. Selecting an open network from the list checks this option automatically. The host password is separate. Tap **Connect** and switch back to the chosen network once the connection is confirmed.
 
 ## Your first race
 
@@ -38,7 +42,10 @@ For a three-lap test, you need C-Host, the app and at least one car ready to dri
 | --- | --- |
 | **Practice · free start** | Drivers can start independently. The quickest valid lap wins, including any penalty on that lap. |
 | **Race with authorized start** | Everyone starts together. Set a lap count or a duration in whole minutes. This format also supports computer opponents. |
+| **Race · Start automatically when everyone is ready** | For shared lap and timed races without manual start authorisation. |
 | **Race · individual starts** | Each driver starts after confirming readiness and connecting their car, then receives an individual result. |
+
+With the lobby empty, choose the automatic start under **Race settings → Start procedure** and save. Wait until everyone you want to race with has joined before you tap Ready. The grid forms as soon as all drivers in the lobby are ready. One driver is enough. Drivers who leave no longer count. On both modular and free tracks, all participating cars must confirm readiness. The clock starts on green or, with the lights off, when the last car confirms.
 
 In a race, completed laps take priority. Setting the fastest lap alone does not win the race. The first crossing may start the clock. Check the counted laps on the monitor.
 
@@ -85,14 +92,42 @@ In **Race Monitor**, select **Yellow flag**. The race clock keeps running. Selec
 
 In **Audio**, test the voice, announcements and tones. On the device that should play them, select **Enable sound**. If your browser blocks playback, select **Allow sound**. An audio test alone does not switch on live announcements.
 
+### Wi-Fi start lights
+
+You can connect one C5 start light unit at a time. The times shown measure the Wi-Fi response. They do not tell you when the light visibly changes colour.
+
+Connect the C-Host and the C5 Ampel to the same trusted home network. Open `/track-light` on the C-Host. Enter the displayed C-Host address under **WLAN → C-Host · Startampel** on the C5 Ampel. Save the C5 Ampel’s IPv4 address on the C-Host. Both devices remember the settings. If the router changes an address, update it on the other device. Save an empty address to disable the connection.
+
+Under **Timing → WLAN-Startampel**, select **Rot → Gelb → Grün testen** with the lobby empty to test red, yellow and green. The test stops on green. Select **Aus** to turn the light off. The first Tuya 3.5 RGB light assigned to **Startampel** shows red, yellow and green at 50% brightness. It stays red across both red stages and turns off after green. A yellow flag keeps it yellow until racing resumes. The times shown include the replies. The C-Host determines the actual start.
+
+**Schnelltest · 100 ms** sends red, yellow and green once at 100 ms intervals after connecting. Each colour is sent without waiting for the previous reply. A dash means confirmation was still pending at the next change. Race timing stays unchanged.
+
 ## Timing and online racing
 
 - **Local timing** · In **Standalone** mode, C-Host records laps and calculates results.
-- **Bluetooth** · The **Bluetooth timing loop** sends finish and sector crossings to a compatible timing system. The Carrera app runs a 999-lap practice session in this mode. Find the device name under **Bluetooth**.
+- **Bluetooth** · The **Bluetooth timing loop** sends finish and sector crossings to a compatible timing system. By default the Carrera app runs a 999-lap practice session. Find the device name under **Bluetooth**.
 - **External timing** · Select **External timing** and connect your authorised timing system using the host address shown. Starting and controlling races requires race control permission. [Developer guide](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.en.md)
 - **Multiple venues** · In **Online multiplayer**, select **Create room**, then **Copy invitation**. Share the complete invitation privately with the other organiser. They paste it into their C-Host and select **Connect**. Each phone stays connected to its local host. The RaceCode is local only. The host that created the room directs and records the race.
 
 Before changing operating mode, finish the run, clear the lobby, disconnect any online hosts and wait for saving to finish.
+
+### SmartRace on local Wi-Fi
+
+Experimental. We have yet to verify whether the SmartRace app sends the race format in time for the automatic lobby. Check reception before the first race.
+
+1. Select **Bluetooth timing loop** and open **Timing → SmartRace**. Enable SmartRace with the lobby empty. Choose Mini Race Challenge under Connection in SmartRace and restart the app. If needed, change the host Bluetooth name to “MRC chost”. Assign the cars to controllers.
+2. Reveal the private address on the host and copy it to the [SmartRace data interface](https://www.smartrace.de/anleitung/datenschnittstelle/). Enable Event. This requires SmartRace Champions Club. Use the same local Wi-Fi network. Share the address only with your SmartRace device. Copy it again if the host IP changes.
+3. Open the empty lobby on the host once. Select **Automatic lobby from SmartRace** and **Enable automatic lobbies**. Confirm the event format in SmartRace. Wait before pressing START. Drivers can find the matching lobby in Carrera HYBRID as soon as the format arrives.
+4. Check how many drivers have joined. More drivers can join after the first one is ready. Press START in SmartRace only when everyone expected has joined and the host shows readiness and Bluetooth connectivity. Admission closes at countdown. The host releases the race at green. SmartRace can start its lights independently of the host.
+5. A suspension shows yellow. The Carrera clock keeps running. A local yellow set before the suspension stays on after resuming. Once the event ends and the drivers leave, the host waits for the next event automatically. For free practice choose **Disable automatic lobbies**. Confirming disconnects all drivers. Restarting, closing the lobby or losing Wi-Fi ends automatic mode. **Disable SmartRace** revokes the address.
+
+**If the format arrives too late**, end the attempt in SmartRace. An early countdown blocks release even if drivers become ready during the countdown. Disable automatic lobbies, select the matching lap count, duration in seconds or qualifying and choose **Prepare event**. The manual preset is valid for one event for 15 minutes. SmartRace must send the matching format before green.
+
+**Check SmartRace reception** shows the last eight notifications since activation or restart. Test with the lobby open and empty and automatic lobbies disabled. Start and end a test race only in SmartRace. Check whether the format (event.start) arrives on confirmation, before the countdown (starting). “Received only” is correct for this test. Check Bluetooth separately with a crossing in practice.
+
+If a Bluetooth warning appears, check the timing reader connection. If you miss the start or the green signal arrives more than five seconds late, close the event and prepare it again. Make sure both devices have the correct time.
+
+Practice and qualifying use the best valid lap including that lap’s penalty. The first crossing sets the timing reference. Positions change only after a counted lap. SmartRace scores Bluetooth crossings independently. Timing delays, penalties and interruptions can produce different results. Additional SmartRace checkpoints are not configured.
 
 ## Results and updates
 
@@ -106,7 +141,7 @@ Select **Update** when the host is idle. Leave it powered on throughout installa
 | --- | --- |
 | The host page will not open | Look up the current IP address via USB management and open it from the same network. |
 | The app cannot find the lobby | Is the lobby open? Can devices on the Wi-Fi network reach each other? Check the app’s local network permission and try the RaceCode. |
-| The start is on hold | Check start authorisation, each driver’s readiness and the connection to every car, including computer opponents. |
+| The start is on hold | Check that every driver is ready and every car is connected. For “Race with authorized start”, the race director must also authorise the start. |
 | NPC is greyed out | Choose a race with an authorised start before joining. Connect a phone with an available car. |
 | The host is still saving | Wait until the control is available and press Start again. C-Host does not queue a blocked request. |
 | Forgotten host password | Connect C-Host via USB and confirm the host password reset in device management. |

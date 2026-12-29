@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.186** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
 
 Der C-Host eröffnet die Lobby für Carrera HYBRID und wertet die Runden aus. Du steuerst dein Auto mit der Carrera-App. Die Rennleitung bedienst du im Browser auf einem Handy, Tablet oder Computer.
 
@@ -17,7 +17,11 @@ Der C-Host eröffnet die Lobby für Carrera HYBRID und wertet die Runden aus. Du
 3. Wähle dein Heim- oder Vereinsnetz, gib das WLAN-Kennwort ein und öffne die angezeigte Adresse. Verbinde die Handys mit demselben lokalen Netz.
 4. Wähle bei Bedarf unter **WLAN** den Punkt **Host-Kennwort verwalten**. Dieses Kennwort schützt die Bedienoberfläche. Unter **Vereinsdaten** kannst du der lokalen Lobby einen gut erkennbaren Namen geben.
 
-Falls kein gespeichertes WLAN erreichbar ist, öffnet der C-Host ein eigenes Einrichtungsnetz. Verbinde dich in vertrauenswürdiger Umgebung mit `Carrera-Host-…` und öffne `http://192.168.4.1`. Richte das WLAN ein und wechsle anschließend wieder ins gewählte Netz.
+Falls kein gespeichertes WLAN erreichbar ist, öffnet der C-Host ein eigenes Einrichtungsnetz. Verbinde dich in vertrauenswürdiger Umgebung mit `Carrera-Host-…` und öffne `http://192.168.4.1`.
+
+Wähle dein WLAN aus der Liste oder trage den **Netzwerknamen** von Hand ein. Wenn die Suche fehlschlägt oder keine Netze findet, versucht es der Host einmal automatisch erneut. Mit **Erneut suchen** kannst du die Liste aktualisieren. Wählst du ein anderes Netz, löscht der Host das zuvor eingegebene Kennwort aus dem Formular.
+
+Gib bei einem geschützten Netz das **WLAN-Kennwort** ein. Bei einem offenen Netz wählst du **Offenes Netzwerk ohne Kennwort**. Bei Auswahl aus der Liste erkennt der Host offene Netze automatisch. Das Host-Kennwort ist davon unabhängig. Tippe auf **Verbinden** und wechsle nach der Bestätigung wieder ins gewählte Netz.
 
 ## Erstes Rennen
 
@@ -38,7 +42,10 @@ Für einen Probelauf mit drei Runden brauchst du nur den C-Host, die App und min
 | --- | --- |
 | **Training · freier Start** | Fahrer können unabhängig beginnen. Die schnellste gültige Runde einschließlich ihrer eigenen Zeitstrafe zählt. |
 | **Rennen mit Startfreigabe** | Alle starten gemeinsam. Wähle Runden oder volle Minuten. Hier kannst du auch Computergegner einsetzen. |
+| **Rennen · Automatisch starten, wenn alle bereit sind** | Für gemeinsame Runden- und Zeitrennen ohne manuelle Startfreigabe. |
 | **Rennen · jeder startet einzeln** | Jeder Fahrer startet nach seiner eigenen Bestätigung und Fahrzeugverbindung und erhält ein eigenes Ergebnis. |
+
+Wähle bei leerer Lobby unter **Renneinstellungen → Startablauf** den Automatikstart und speichere. Warte mit „Bereit“, bis alle gewünschten Fahrer in der Lobby sind. Sobald alle Anwesenden bereit sind, beginnt die Startaufstellung. Ein einzelner Fahrer genügt. Wer die Lobby verlässt, zählt nicht mehr mit. Auf Modulstrecken und freien Strecken müssen alle beteiligten Fahrzeuge den Start bestätigen. Die Rennuhr startet bei Grün, ohne Ampel mit der letzten Fahrzeugbestätigung.
 
 Im Rennen zählt zuerst die Rundenzahl. Die schnellste Einzelrunde allein entscheidet keinen Rennsieg. Die erste Überfahrt kann als Messbeginn dienen. Sieh im Monitor nach den gewerteten Runden.
 
@@ -85,14 +92,42 @@ Im **Race Monitor** setzt du **Gelbe Flagge**. Die Rennuhr läuft weiter. Mit **
 
 Unter **Audio** kannst du Stimme, Ansagen und Signaltöne testen. Tippe auf dem Gerät, das die Ansagen abspielen soll, auf **Ton einschalten**. Bei einer Browsersperre tippe auf **Ton freigeben**. Ein Hörtest allein aktiviert die laufenden Ansagen nicht.
 
+### WLAN-Startampel
+
+Du kannst eine C5 Ampel gleichzeitig verbinden. Die angezeigten Zeiten messen die Rückmeldung über WLAN. Wann die Leuchte sichtbar umschaltet, lässt sich daran nicht ablesen.
+
+Der C-Host und die C5 Ampel müssen im selben vertrauenswürdigen Heimnetz sein. Öffne am C-Host `/track-light`. Trage die dort angezeigte C-Host-Adresse auf der C5 Ampel unter **WLAN → C-Host · Startampel** ein. Speichere dann am C-Host die IPv4-Adresse der Ampel. Beide Geräte merken sich die Zuordnung. Ändert der Router eine Adresse, passe sie am jeweils anderen Gerät an. Ein leeres Adressfeld schaltet die Verbindung ab.
+
+Öffne **Zeitnahme → WLAN-Startampel** und wähle bei leerer Lobby **Rot → Gelb → Grün testen**. Der Test endet mit Grün. Mit **Aus** schaltest du die Leiste aus. Die erste Tuya-3.5-Farbleuchte mit der Rolle **Startampel** zeigt Rot, Gelb und Grün bei 50 % Helligkeit. Beide roten Startphasen bleiben durchgehend rot. Nach Grün erlischt die Leiste. Eine gelbe Flagge hält sie bis zur Freigabe gelb. Die angezeigten Zeiten schließen die jeweilige Rückmeldung ein. Maßgeblich für den Start bleibt der C-Host.
+
+Mit **Schnelltest · 100 ms** sendet der C-Host nach der Verbindung einmal Rot, Gelb und Grün im Abstand von 100 ms. Die nächste Farbe wartet auf keine Rückmeldung. Ein Strich bedeutet, dass beim nächsten Farbwechsel noch keine Bestätigung vorlag. Die Zeiten im Rennen bleiben unverändert.
+
 ## Zeitnahme und Onlinebetrieb
 
 - **Lokale Zeitnahme** · Im Modus **Standalone** übernimmt der C-Host die Messung und Auswertung.
-- **Bluetooth** · Die **Bluetooth-Zeitschleife** meldet Ziel- und Sektorüberfahrten an eine kompatible Zeitnahme. In diesem Modus läuft die Carrera-App im Training mit 999 Runden. Unter **Bluetooth** findest du den Gerätenamen.
+- **Bluetooth** · Die **Bluetooth-Zeitschleife** meldet Ziel- und Sektorüberfahrten an eine kompatible Zeitnahme. Standardmäßig läuft die Carrera-App im Training mit 999 Runden. Unter **Bluetooth** findest du den Gerätenamen.
 - **Externe Zeitnahme** · Wähle **Externe Zeitnahme** und verbinde die zugelassene Zeitnahme über die angezeigte Hostadresse. Start und Steuerung setzen eine Rennleitungsberechtigung voraus. [Anleitung für Entwickler](https://github.com/DasSam441/Chost-Dev-Paket)
 - **Mehrere Standorte** · Wähle unter **Online-Multiplayer** zuerst **Raum erstellen**, dann **Einladung kopieren**. Gib die vollständige Einladung vertraulich an die andere Rennleitung weiter. Sie fügt sie auf ihrem C-Host ein und wählt **Verbinden**. Die Handys bleiben am jeweiligen lokalen Host. Der RaceCode gilt nur lokal. Der eröffnende Host führt das Rennen und zeichnet es auf.
 
 Vor einem Wechsel des Betriebsmodus beendest du den Lauf, leerst die Lobby, trennst einen bestehenden Online-Verbund und wartest, bis das Speichern abgeschlossen ist.
+
+### SmartRace im lokalen WLAN
+
+Experimentell. Ob die Original-App das Rennformat rechtzeitig für die automatische Lobby sendet, ist noch offen. Prüfe den Empfang vor dem ersten Rennen.
+
+1. Wähle **Bluetooth-Zeitschleife** und öffne **Zeitnahme → SmartRace**. Schalte SmartRace bei leerer Lobby ein. Wähle in SmartRace unter Verbindung „Mini Race Challenge“ und starte die App neu. Falls nötig, ändere den Bluetooth-Namen des Hosts zu „MRC chost“. Ordne die Autos den Reglern zu.
+2. Zeige die private Adresse am Host an und kopiere sie in die [Datenschnittstelle von SmartRace](https://www.smartrace.de/anleitung/datenschnittstelle/). Aktiviere „Event“. Dafür brauchst du den SmartRace Champions Club. Beide Geräte müssen im selben lokalen WLAN sein. Gib die Adresse nur deinem SmartRace-Gerät. Bei einer geänderten Host-IP kopierst du sie erneut.
+3. Öffne am Host einmal die leere Lobby. Wähle **Automatische Lobby aus SmartRace** und **Automatische Lobby einschalten**. Bestätige das Format in SmartRace. Warte mit der START-Taste. Sobald die Vorgabe am Host vorliegt, sehen die Fahrer die passende Lobby in Carrera HYBRID.
+4. Prüfe die Zahl der beigetretenen Fahrer. Auch wenn der erste schon bereit ist, können weitere Fahrer beitreten. Drücke erst START in SmartRace, wenn alle erwarteten Fahrer da sind und der Host Startbereitschaft und Bluetooth-Verbindung anzeigt. Ab der Startphase ist der Beitritt geschlossen. Bei Grün gibt der Host den Lauf frei. SmartRace kann unabhängig vom Host seine Ampel starten.
+5. Bei einer Unterbrechung gilt Gelb. Die Carrera-Uhr läuft weiter. Eine vorher lokal gesetzte Flagge bleibt nach der Wiederaufnahme aktiv. Nach dem Ende und dem Verlassen der Sitzung wartet der Host automatisch auf die nächste Vorgabe. Für freies Training wähle **Automatische Lobby ausschalten**. Das trennt nach Bestätigung alle Fahrer. Ein Neustart, eine geschlossene Lobby oder der Verlust des WLANs beendet die Automatik. **SmartRace ausschalten** widerruft die Adresse.
+
+**Wenn die Vorgabe zu spät kommt**, beende den Versuch in SmartRace. Bei zu frühem Countdown startet der Host auch dann nicht, wenn während der Ampel noch Fahrer bereit werden. Schalte die Automatik aus, wähle einmalig das passende Rundenziel, die Dauer in Sekunden oder Qualifying und wähle **Lauf vorbereiten**. Die manuelle Vorwahl gilt 15 Minuten für einen Lauf. SmartRace muss das passende Format vor Grün melden.
+
+**SmartRace-Empfang prüfen** zeigt bei offener Lobby die letzten acht Meldungen seit dem Einschalten oder Neustart. Lass zum Test die Automatik aus und die Lobby leer. Starte und beende ein Testrennen nur in SmartRace. Prüfe, ob die Vorgabe (event.start) bereits beim Bestätigen und damit vor dem Countdown (starting) ankommt. „Nur empfangen“ ist bei diesem Test richtig. Prüfe die Bluetooth-Verbindung getrennt mit einer Durchfahrt im Training.
+
+Kontrolliere bei einer Bluetooth-Warnung die Verbindung zur Zeitschleife. Nach einem verpassten Start oder einer um mehr als fünf Sekunden verspäteten Freigabe schließt du den Lauf und bereitest ihn erneut vor. Achte auf die richtige Uhrzeit auf beiden Geräten.
+
+Im Training und Qualifying zählt beim Host die beste gültige Runde mit ihrer Strafzeit. Die erste Überfahrt setzt die Zeitbasis. Platzwechsel beginnen mit der ersten gewerteten Runde. SmartRace wertet Bluetooth-Durchfahrten selbst aus. Empfangszeiten, Strafen und Unterbrechungen können zu unterschiedlichen Ergebnissen führen. Zusätzliche SmartRace-Checkpoints sind derzeit nicht eingerichtet.
 
 ## Ergebnisse und Updates
 
@@ -106,7 +141,7 @@ Starte **Update** erst bei freiem Host. Lass das Gerät während Installation un
 | --- | --- |
 | Die Hostseite öffnet sich nicht | Lies die aktuelle IP-Adresse über die USB-Verwaltung aus und öffne sie im selben Netz. |
 | Die App findet die Lobby nicht | Ist die Lobby offen? Dürfen die Geräte im WLAN miteinander kommunizieren? Prüfe die lokale Netzwerkfreigabe der App und versuche den RaceCode. |
-| Der Start wartet | Prüfe die Freigabe, die Bereitschaft jedes Fahrers und die Verbindung zu jedem Auto, auch zu den Computergegnern. |
+| Der Start wartet | Prüfe, ob alle Fahrer bereit und alle Autos verbunden sind. Bei „Rennen mit Startfreigabe“ muss die Rennleitung den Start freigeben. |
 | NPC ist grau | Wähle vor dem Beitritt ein gemeinsames Rennen mit Startfreigabe. Verbinde ein Handy mit einem freien Fahrzeug. |
 | Der Host speichert noch | Warte auf die Freigabe und tippe erneut auf Start. Ein gesperrter Klick wird nicht nachgeholt. |
 | Das Host-Kennwort fehlt | Verbinde den C-Host über USB und bestätige das Zurücksetzen des Host-Kennworts in der Verwaltung. |

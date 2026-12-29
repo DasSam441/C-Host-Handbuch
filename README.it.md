@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · [Español](README.es.md) · **Italiano**
 
-**Firmware 0.2.186** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host apre la lobby di Carrera HYBRID e registra i tempi sul giro. Guidi l’auto con l’app Carrera e gestisci la gara dal browser di uno smartphone, un tablet o un computer.
 
@@ -17,7 +17,11 @@ C-Host apre la lobby di Carrera HYBRID e registra i tempi sul giro. Guidi l’au
 3. Scegli la rete di casa o del club, inserisci la password Wi-Fi e apri l’indirizzo indicato. Collega i telefoni dei piloti alla stessa rete locale.
 4. Per proteggere il pannello di controllo, apri **Wi-Fi** e seleziona **Gestisci password dell’host**. In **Dati del club** puoi dare alla lobby locale un nome facile da riconoscere.
 
-Se nessuna rete salvata è disponibile, C-Host crea una rete di configurazione. In un ambiente fidato, collegati a `Carrera-Host-…` e apri `http://192.168.4.1`. Configura il Wi-Fi, poi torna alla rete scelta.
+Se nessuna rete salvata è disponibile, C-Host crea una rete di configurazione. In un ambiente fidato, collegati a `Carrera-Host-…` e apri `http://192.168.4.1`.
+
+Scegli la tua rete Wi-Fi o inserisci il **Nome della rete** a mano. Se la ricerca fallisce o non trova reti, l’host la ripete automaticamente una volta. Premi **Cerca di nuovo** per aggiornare l’elenco. Se scegli un’altra rete, il campo della password si svuota.
+
+Per una rete protetta, inserisci la **Password Wi-Fi**. Per una rete aperta, seleziona **Rete aperta senza password**. Se scegli una rete aperta dall’elenco, questa opzione si attiva automaticamente. La password dell’host è separata. Tocca **Connetti** e torna alla rete scelta dopo la conferma della connessione.
 
 ## Prima gara
 
@@ -38,7 +42,10 @@ Per una prova di tre giri servono C-Host, l’app e almeno un’auto pronta a co
 | --- | --- |
 | **Allenamento · partenza libera** | I piloti possono partire in modo indipendente. Conta il giro valido più veloce, inclusa l’eventuale penalità di quel giro. |
 | **Gara con partenza autorizzata** | Tutti partono insieme. Scegli un numero di giri o una durata in minuti interi. Puoi aggiungere anche avversari controllati dall’app. |
+| **Gara · Partenza automatica quando tutti sono pronti** | Per gare a giri o a tempo con partenza simultanea senza autorizzazione manuale. |
 | **Gara · partenze individuali** | Ogni pilota parte dopo aver confermato di essere pronto e collegato la propria auto. Riceve un risultato individuale. |
+
+Con la lobby vuota, scegli la partenza automatica in **Impostazioni di gara → Procedura di partenza** e salva. Aspetta che entrino tutti i piloti previsti prima di confermare che sei pronto. La formazione della griglia inizia quando tutti i presenti sono pronti. Basta un pilota. Chi lascia la lobby non viene più conteggiato. Sia sulla pista modulare sia sulla pista libera, tutte le auto devono confermare di essere pronte. Il cronometro parte al verde oppure, con il semaforo disattivato, alla conferma dell’ultima auto.
 
 In gara conta prima di tutto il numero di giri validi. Il giro più veloce da solo non determina il vincitore. Il primo passaggio sul traguardo può far partire il cronometro. Controlla i giri conteggiati sul monitor.
 
@@ -85,14 +92,42 @@ Premi **Bandiera gialla** in **Monitor di gara**. Il cronometro di gara continua
 
 In **Audio** puoi provare la voce, gli annunci e i segnali acustici. Premi **Attiva l’audio** sul dispositivo che deve riprodurli. Se il browser blocca l’audio, premi **Consenti l’audio**. Una prova audio da sola non attiva gli annunci in diretta.
 
+### Semaforo Wi-Fi
+
+Puoi collegare un solo semaforo C5 alla volta. I tempi indicati misurano la risposta via Wi-Fi. Non indicano quando il cambio di colore diventa visibile.
+
+Collega il C-Host e il C5 Ampel alla stessa rete domestica fidata. Apri `/track-light` sul C-Host. Inserisci l’indirizzo del C-Host indicato nella pagina in **WLAN → C-Host · Startampel** sul C5 Ampel. Salva l’indirizzo IPv4 del C5 Ampel sul C-Host. Entrambi i dispositivi conservano le impostazioni. Se il router cambia un indirizzo, aggiornalo sull’altro dispositivo. Per disattivare il collegamento salva il campo vuoto.
+
+Con la lobby vuota, apri **Cronometraggio → WLAN-Startampel** e seleziona **Rot → Gelb → Grün testen** per provare rosso, giallo e verde. Il test termina sul verde. Premi **Aus** per spegnere la luce. La prima luce RGB Tuya 3.5 con il ruolo **Startampel** mostra rosso, giallo e verde al 50% di luminosità. Resta rossa durante entrambe le fasi rosse e si spegne dopo il verde. Con la bandiera gialla rimane gialla fino alla ripresa della gara. I tempi indicati includono la risposta. Il C-Host determina l’istante della partenza.
+
+Dopo la connessione, **Schnelltest · 100 ms** invia una sola sequenza di rosso, giallo e verde a intervalli di 100 ms senza attendere la conferma del colore precedente. Un trattino indica che al cambio di colore la conferma era ancora in attesa. I tempi di gara restano invariati.
+
 ## Cronometraggio e gare online
 
 - **Cronometraggio locale** · In **Modalità autonoma**, C-Host registra i giri e calcola i risultati.
-- **Bluetooth** · La modalità **Spira di cronometraggio Bluetooth** invia i passaggi sul traguardo e ai settori a un sistema compatibile. L’app Carrera funziona in modalità allenamento con 999 giri. In **Bluetooth** trovi il nome del dispositivo.
+- **Bluetooth** · La modalità **Spira di cronometraggio Bluetooth** invia i passaggi sul traguardo e ai settori a un sistema compatibile. Per impostazione predefinita l’app Carrera funziona in modalità allenamento con 999 giri. In **Bluetooth** trovi il nome del dispositivo.
 - **Cronometraggio esterno** · Scegli **Cronometraggio esterno** e collega il sistema autorizzato tramite l’indirizzo indicato. Per avviare e gestire le gare serve il permesso di direzione gara. [Guida per sviluppatori](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.it.md)
 - **Più sedi** · In **Multigiocatore online** premi **Crea stanza** e poi **Copia invito**. Invia in privato l’invito completo al responsabile dell’altra sede, che lo incolla nel proprio C-Host e preme **Connetti**. Ogni telefono rimane collegato al proprio host locale. Il RaceCode vale solo sulla rete locale. L’host che ha creato la stanza dirige e registra la gara.
 
 Prima di cambiare modalità, termina la sessione, svuota la lobby, scollega gli host online e attendi la fine del salvataggio.
+
+### SmartRace sulla rete Wi-Fi locale
+
+Sperimentale. Resta da verificare se l’app SmartRace invia il formato di gara in tempo per la lobby automatica. Controlla la ricezione prima della prima gara.
+
+1. Seleziona **Spira di cronometraggio Bluetooth** e apri **Cronometraggio → SmartRace**. Attiva SmartRace con la lobby vuota. In Connessione di SmartRace scegli Mini Race Challenge e riavvia l’app. Se necessario, cambia il nome Bluetooth dell’host in “MRC chost”. Assegna le auto ai comandi.
+2. Mostra l’indirizzo privato dell’host e copialo nell’[interfaccia dati di SmartRace](https://www.smartrace.de/anleitung/datenschnittstelle/). Attiva Evento. Servono SmartRace Champions Club e la stessa rete Wi-Fi locale. Condividi l’indirizzo solo con il dispositivo SmartRace. Copialo nuovamente se cambia l’IP dell’host.
+3. Apri una volta la lobby vuota sull’host. Scegli **Lobby automatica da SmartRace** e **Attiva lobby automatica**. Conferma il formato in SmartRace. Aspetta prima di premere START. I piloti troveranno la lobby corrispondente in Carrera HYBRID appena arriva il formato.
+4. Controlla il numero dei piloti. Altri piloti possono entrare anche quando il primo è pronto. Premi START in SmartRace quando sono entrati tutti i piloti previsti e l’host conferma la disponibilità e la connessione Bluetooth. All’inizio del conto alla rovescia si chiudono gli ingressi. L’host dà il via al verde. SmartRace può avviare il semaforo indipendentemente dall’host.
+5. La sospensione attiva la bandiera gialla. Il cronometro Carrera continua a scorrere. Una bandiera gialla già attiva localmente resta attiva alla ripresa. Al termine dell’evento, quando i piloti escono, l’host attende automaticamente il prossimo formato. Per le prove libere scegli **Disattiva lobby automatica**. La conferma disconnette tutti i piloti. Il riavvio, la chiusura della lobby o la perdita del Wi-Fi interrompono la modalità automatica. **Disattiva SmartRace** revoca l’indirizzo.
+
+**Se il formato arriva troppo tardi**, termina il tentativo in SmartRace. Un conto alla rovescia anticipato blocca la partenza anche se i piloti sono pronti durante il semaforo. Disattiva la lobby automatica, seleziona i giri, la durata in secondi o le qualifiche e scegli **Prepara evento**. La selezione manuale vale 15 minuti per un solo evento. SmartRace deve inviare il formato corrispondente prima del verde.
+
+**Verifica ricezione SmartRace** mostra gli ultimi otto messaggi dall’attivazione o dal riavvio. Esegui la prova con la lobby aperta e vuota e la modalità automatica disattivata. Avvia e termina una gara solo in SmartRace. Verifica che il formato (event.start) arrivi alla conferma, prima del conto alla rovescia (starting). “Solo ricevuto” è corretto per questa prova. Controlla il Bluetooth separatamente con un passaggio sul traguardo durante l’allenamento.
+
+Se compare un avviso Bluetooth, verifica la connessione al lettore di cronometraggio. Se perdi la partenza o il segnale di via arriva con più di cinque secondi di ritardo, chiudi l’evento e preparalo di nuovo. Controlla l’ora su entrambi i dispositivi.
+
+Nelle prove e in qualifica conta il miglior giro valido con la relativa penalità. Il primo passaggio stabilisce il riferimento. Le posizioni cambiano dal primo giro conteggiato. SmartRace calcola i risultati dai passaggi Bluetooth. Ritardi, penalità e interruzioni possono produrre risultati diversi. Non sono configurati ulteriori checkpoint SmartRace.
 
 ## Risultati e aggiornamenti
 
@@ -106,7 +141,7 @@ Premi **Aggiornamento** quando l’host è libero. Lascialo acceso durante l’i
 | --- | --- |
 | La pagina dell’host non si apre | Leggi l’indirizzo IP attuale nella gestione tramite USB e aprilo dalla stessa rete. |
 | L’app non trova la lobby | La lobby è aperta? I dispositivi della rete Wi-Fi possono comunicare fra loro? Controlla il permesso dell’app per la rete locale e prova il RaceCode. |
-| La partenza è in attesa | Verifica l’autorizzazione alla partenza, la conferma dei piloti e il collegamento di tutte le auto, inclusi gli avversari automatici. |
+| La partenza è in attesa | Verifica che tutti i piloti siano pronti e tutte le auto siano collegate. In «Gara con partenza autorizzata» la direzione di gara deve anche autorizzare la partenza. |
 | NPC è disattivato | Scegli una gara con partenza autorizzata prima di entrare nella lobby. Collega un telefono con un’auto libera. |
 | L’host sta ancora salvando | Quando il pulsante torna disponibile, premi di nuovo Avvia. I comandi bloccati non vengono eseguiti in seguito. |
 | Hai dimenticato la password dell’host | Collega C-Host tramite USB e conferma la reimpostazione della password nella gestione del dispositivo. |
