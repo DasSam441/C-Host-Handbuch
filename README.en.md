@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English** · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host opens a Carrera HYBRID lobby and records lap times. Drive your car with the Carrera app. Use a browser on a phone, tablet or computer to run the race.
 
@@ -24,6 +24,10 @@ Select your Wi-Fi network or enter the **Network name** manually. If the scan fa
 For a protected network, enter the **Wi-Fi password**. For an open network, select **Open network without a password**. Selecting an open network from the list checks this option automatically. The host password is separate. Tap **Connect** and switch back to the chosen network once the connection is confirmed.
 
 During USB or setup network configuration, the host saves a network only after connecting and obtaining a usable IPv4 address. If no address arrives within eight seconds of joining, it requests one again once. The check takes up to 30 seconds in total. A failed check leaves saved networks intact.
+
+If the Wi-Fi list is less than 30 seconds old, the C-Host tries the channel with the strongest matching signal first. This helps when several access points share the same Wi-Fi name, as in a mesh network. The host can still connect to a different access point. It does not keep scanning for a stronger signal while the connection is stable.
+
+If it loses its IPv4 address while still connected to Wi-Fi, it requests a new address once after eight seconds. If it still has no address after 20 seconds, it tries to reconnect to a saved network.
 
 ## Your first race
 
@@ -152,7 +156,7 @@ Select **Update** when the host is idle. Leave it powered on throughout installa
 
 | Problem | What to check |
 | --- | --- |
-| The host page will not open | Look up the current IP address via USB management and open it from the same network. |
+| The host page will not open | Look up the current IP address in USB management. From the same network, open the address prefixed with `http://`. If only the `.local` name fails, you can use the IP address directly. On a mesh network, check that devices on different access points can communicate. |
 | The app cannot find the lobby | Is the lobby open? Can devices on the Wi-Fi network reach each other? Check the app’s local network permission and try the RaceCode. |
 | The start is on hold | Check that every driver is ready and every car is connected. For “Race with authorized start”, the race director must also authorise the start. |
 | NPC is greyed out | Choose a race with an authorised start before joining. Connect a phone with an available car. |

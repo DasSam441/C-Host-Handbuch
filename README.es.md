@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · **Español** · [Italiano](README.it.md)
 
-**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host abre la sala de Carrera HYBRID y registra los tiempos por vuelta. Conduces el coche desde la aplicación de Carrera y diriges la carrera desde el navegador de un móvil, una tableta o un ordenador.
 
@@ -24,6 +24,10 @@ Elige tu red Wi-Fi o escribe el **Nombre de la red** a mano. Si la búsqueda fal
 Para una red protegida, introduce la **Contraseña de la red Wi-Fi**. Para una red abierta, marca **Red abierta sin contraseña**. Esta opción se marca automáticamente al elegir una red abierta de la lista. La contraseña del host es independiente. Pulsa **Conectar** y vuelve a la red elegida cuando se confirme la conexión.
 
 Durante la configuración por USB o mediante la red de configuración, el anfitrión solo guarda el acceso si logra conectarse y obtiene una dirección IPv4 válida. Si pasan ocho segundos desde la conexión sin recibir la dirección, la solicita una vez más. La comprobación dura hasta 30 segundos en total. Si falla, las redes guardadas se conservan.
+
+Si la lista de redes wifi tiene menos de 30 segundos, el C-Host prueba primero el canal con la señal más fuerte para la red elegida. Esto ayuda si varios puntos de acceso comparten el mismo nombre de red, como en una red de malla. El anfitrión puede conectarse a otro punto de acceso. Mientras la conexión siga estable, no busca continuamente una señal más fuerte.
+
+Si pierde la dirección IPv4 y sigue conectado a la red wifi, vuelve a solicitarla una sola vez al cabo de ocho segundos. Si sigue sin dirección a los 20 segundos, intenta volver a conectarse a una red guardada.
 
 ## Primera carrera
 
@@ -152,7 +156,7 @@ Pulsa **Actualización** cuando el host esté libre. Déjalo encendido durante l
 
 | Problema | Qué comprobar |
 | --- | --- |
-| No se abre la página del host | Consulta la dirección IP actual en la gestión por USB y ábrela desde la misma red. |
+| No se abre la página del host | Consulta la dirección IP actual en la gestión por USB. Desde la misma red, escribe `http://` seguido de la dirección en el navegador. Si solo falla el nombre con `.local`, puedes usar la IP directamente. En una red de malla, comprueba que los dispositivos de distintos puntos de acceso puedan comunicarse. |
 | La aplicación no encuentra la sala | ¿Está abierta? ¿Pueden comunicarse los dispositivos de la red Wi-Fi? Comprueba el permiso de red local de la aplicación y prueba el RaceCode. |
 | La salida sigue en espera | Comprueba que todos los pilotos estén listos y todos los coches estén conectados. En «Carrera con salida autorizada», la dirección de carrera también debe autorizar la salida. |
 | NPC aparece desactivado | Elige una carrera con salida autorizada antes de unirte. Conecta un móvil con un coche libre. |

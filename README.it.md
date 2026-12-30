@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · [Español](README.es.md) · **Italiano**
 
-**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host apre la lobby di Carrera HYBRID e registra i tempi sul giro. Guidi l’auto con l’app Carrera e gestisci la gara dal browser di uno smartphone, un tablet o un computer.
 
@@ -24,6 +24,10 @@ Scegli la tua rete Wi-Fi o inserisci il **Nome della rete** a mano. Se la ricerc
 Per una rete protetta, inserisci la **Password Wi-Fi**. Per una rete aperta, seleziona **Rete aperta senza password**. Se scegli una rete aperta dall’elenco, questa opzione si attiva automaticamente. La password dell’host è separata. Tocca **Connetti** e torna alla rete scelta dopo la conferma della connessione.
 
 Durante la configurazione tramite USB o rete di configurazione, l’host salva la rete solo dopo la connessione e la ricezione di un indirizzo IPv4 valido. Se l’indirizzo non arriva entro otto secondi dalla connessione, l’host lo richiede ancora una volta. La verifica dura al massimo 30 secondi in totale. In caso di errore, le reti salvate restano in memoria.
+
+Se l’elenco delle reti Wi-Fi è stato aggiornato da meno di 30 secondi, il C-Host prova prima il canale con il segnale più forte per la rete scelta. Questo aiuta quando più punti di accesso condividono lo stesso nome di rete, come nelle reti mesh. L’host può comunque collegarsi a un altro punto di accesso. Quando la connessione è stabile, non cerca di continuo un segnale più forte.
+
+Se perde l’indirizzo IPv4 ma resta connesso al Wi-Fi, lo richiede una sola volta dopo otto secondi. Se dopo 20 secondi non ha ancora un indirizzo, prova a riconnettersi a una rete salvata.
 
 ## Prima gara
 
@@ -152,7 +156,7 @@ Premi **Aggiornamento** quando l’host è libero. Lascialo acceso durante l’i
 
 | Problema | Cosa controllare |
 | --- | --- |
-| La pagina dell’host non si apre | Leggi l’indirizzo IP attuale nella gestione tramite USB e aprilo dalla stessa rete. |
+| La pagina dell’host non si apre | Leggi l’indirizzo IP attuale nella gestione tramite USB. Dalla stessa rete, digita `http://` seguito dall’indirizzo nel browser. Se non funziona solo il nome con `.local`, puoi usare direttamente l’indirizzo IP. In una rete mesh verifica che i dispositivi collegati a punti di accesso diversi possano comunicare. |
 | L’app non trova la lobby | La lobby è aperta? I dispositivi della rete Wi-Fi possono comunicare fra loro? Controlla il permesso dell’app per la rete locale e prova il RaceCode. |
 | La partenza è in attesa | Verifica che tutti i piloti siano pronti e tutte le auto siano collegate. In «Gara con partenza autorizzata» la direzione di gara deve anche autorizzare la partenza. |
 | NPC è disattivato | Scegli una gara con partenza autorizzata prima di entrare nella lobby. Collega un telefono con un’auto libera. |

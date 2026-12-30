@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
 
 Der C-Host eröffnet die Lobby für Carrera HYBRID und wertet die Runden aus. Du steuerst dein Auto mit der Carrera-App. Die Rennleitung bedienst du im Browser auf einem Handy, Tablet oder Computer.
 
@@ -24,6 +24,10 @@ Wähle dein WLAN aus der Liste oder trage den **Netzwerknamen** von Hand ein. We
 Gib bei einem geschützten Netz das **WLAN-Kennwort** ein. Bei einem offenen Netz wählst du **Offenes Netzwerk ohne Kennwort**. Bei Auswahl aus der Liste erkennt der Host offene Netze automatisch. Das Host-Kennwort ist davon unabhängig. Tippe auf **Verbinden** und wechsle nach der Bestätigung wieder ins gewählte Netz.
 
 Bei der Einrichtung über USB oder das Einrichtungsnetz speichert der Host den Zugang erst, wenn die Anmeldung geklappt hat und eine nutzbare IPv4-Adresse vorliegt. Bleibt die Adresse nach der Anmeldung acht Sekunden lang aus, fordert der Host sie einmal erneut an. Die Prüfung dauert insgesamt höchstens 30 Sekunden. Schlägt sie fehl, bleiben die bisherigen WLANs gespeichert.
+
+Ist die WLAN-Liste weniger als 30 Sekunden alt, probiert der C-Host zuerst den Kanal mit dem stärksten passenden Signal. Das hilft bei mehreren Zugangspunkten mit demselben WLAN-Namen, etwa in einem Mesh. Der Host bleibt frei, sich mit einem anderen Zugangspunkt zu verbinden. Während einer stabilen Verbindung sucht er nicht laufend nach stärkeren Signalen.
+
+Fehlt im Betrieb die IPv4-Adresse, obwohl der Host noch im WLAN angemeldet ist, fordert er nach acht Sekunden einmal eine neue Adresse an. Bleibt die Adresse aus, versucht er nach 20 Sekunden, sich erneut mit einem gespeicherten WLAN zu verbinden.
 
 ## Erstes Rennen
 
@@ -152,7 +156,7 @@ Starte **Update** erst bei freiem Host. Lass das Gerät während Installation un
 
 | Problem | Das kannst du prüfen |
 | --- | --- |
-| Die Hostseite öffnet sich nicht | Lies die aktuelle IP-Adresse über die USB-Verwaltung aus und öffne sie im selben Netz. |
+| Die Hostseite öffnet sich nicht | Lies die aktuelle IP-Adresse über die USB-Verwaltung aus und öffne sie im selben Netz mit `http://` vor der Adresse. Funktioniert nur der Name mit `.local` nicht, kannst du die IP-Adresse direkt verwenden. Prüfe bei einem Mesh, ob Geräte an verschiedenen Zugangspunkten miteinander kommunizieren dürfen. |
 | Die App findet die Lobby nicht | Ist die Lobby offen? Dürfen die Geräte im WLAN miteinander kommunizieren? Prüfe die lokale Netzwerkfreigabe der App und versuche den RaceCode. |
 | Der Start wartet | Prüfe, ob alle Fahrer bereit und alle Autos verbunden sind. Bei „Rennen mit Startfreigabe“ muss die Rennleitung den Start freigeben. |
 | NPC ist grau | Wähle vor dem Beitritt ein gemeinsames Rennen mit Startfreigabe. Verbinde ein Handy mit einem freien Fahrzeug. |
