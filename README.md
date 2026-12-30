@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
 
 Der C-Host eröffnet die Lobby für Carrera HYBRID und wertet die Runden aus. Du steuerst dein Auto mit der Carrera-App. Die Rennleitung bedienst du im Browser auf einem Handy, Tablet oder Computer.
 
@@ -22,6 +22,8 @@ Falls kein gespeichertes WLAN erreichbar ist, öffnet der C-Host ein eigenes Ein
 Wähle dein WLAN aus der Liste oder trage den **Netzwerknamen** von Hand ein. Wenn die Suche fehlschlägt oder keine Netze findet, versucht es der Host einmal automatisch erneut. Mit **Erneut suchen** kannst du die Liste aktualisieren. Wählst du ein anderes Netz, löscht der Host das zuvor eingegebene Kennwort aus dem Formular.
 
 Gib bei einem geschützten Netz das **WLAN-Kennwort** ein. Bei einem offenen Netz wählst du **Offenes Netzwerk ohne Kennwort**. Bei Auswahl aus der Liste erkennt der Host offene Netze automatisch. Das Host-Kennwort ist davon unabhängig. Tippe auf **Verbinden** und wechsle nach der Bestätigung wieder ins gewählte Netz.
+
+Bei der Einrichtung über USB oder das Einrichtungsnetz speichert der Host den Zugang erst, wenn die Anmeldung geklappt hat und eine nutzbare IPv4-Adresse vorliegt. Bleibt die Adresse nach der Anmeldung acht Sekunden lang aus, fordert der Host sie einmal erneut an. Die Prüfung dauert insgesamt höchstens 30 Sekunden. Schlägt sie fehl, bleiben die bisherigen WLANs gespeichert.
 
 ## Erstes Rennen
 
@@ -80,7 +82,7 @@ Auf einer freien Strecke zählst du alle Markierungen einschließlich Start-Ziel
 
 ## Autos und Boxenstopps
 
-- **Fahrverhalten** · Wähle unter **Fahreinstellungen** Fahrmodus, Hilfen und Verbrauch. Mit **Eigene Fahreinstellungen erlauben** wählen Fahrer ihr Setup in der App. Ein geladenes Profil wird erst durch **Speichern** aktiv. Geänderte Fahrwerte trennen angemeldete Fahrer. Sie können direkt wieder beitreten.
+- **Fahrverhalten** · Wähle unter **Fahreinstellungen** Fahrmodus, Hilfen und Verbrauch. Mit **Eigene Fahreinstellungen erlauben** wählen Fahrer ihr Setup in der App. Ein geladenes Profil wird erst durch **Speichern** aktiv. Geänderte Fahrwerte trennen angemeldete Fahrer. Sie können direkt wieder beitreten. Für eine Challenge mit einheitlichen Vorgaben schalte **Eigene Fahreinstellungen erlauben** aus und speichere die gewünschten Hilfen. Ab Werk ist der Schalter aus. Eine zugelassene externe Rennleitung kann ihn bei leerer Lobby ändern oder die Änderung für den nächsten Leerlauf vormerken. Der Wert bleibt nach dem Neustart gespeichert.
 - **Computergegner** · Öffne vor der Startfreigabe den Menüpunkt **NPC** auf dem C-Host, der die Lobby erstellt hat. Wähle das verbundene Handy, ein freies Fahrzeug und einen Gegner. Wiederhole die Zuweisung für weitere Autos. Das Handy steuert die Gegner und muss verbunden bleiben. [Wie viele Gegner mitfahren können, hängt vom Handy ab.](https://carrera-toys.com/pages/hybrid-overview) Du kannst die Zuordnung als Profil speichern.
 - **Boxenstopps** · Für Computergegner brauchst du die Boxengasse, geeignete Fahrzeugfirmware und aktivierten Reifenverschleiß oder Kraftstoffverbrauch. Die [Carrera-App](https://carrera-toys.com/pages/hybrid-app) regelt den Stopp. Unter Gelb ist er gesperrt. Die externe Rennleitung kann den Verbrauch vorgeben, aber keinen einzelnen Stopp auslösen.
 
@@ -94,15 +96,24 @@ Unter **Audio** kannst du Stimme, Ansagen und Signaltöne testen. Tippe auf dem 
 
 ### WLAN-Startampel
 
-Du kannst eine C5 Ampel gleichzeitig verbinden. Die angezeigten Zeiten messen die Rückmeldung über WLAN. Wann die Leuchte sichtbar umschaltet, lässt sich daran nicht ablesen.
+Über **WLAN-Startampel** verbindest du eine C5 Ampel mit Rückmeldung. Die angezeigten Zeiten messen die Rückmeldung über WLAN. Wann die Leuchte sichtbar umschaltet, lässt sich daran nicht ablesen.
 
 **Eigene Ampel bauen** · [JSON-Befehle und Antworten](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/WLAN-STARTAMPEL.md) · [ESP32-Beispiel](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/ChostAmpel/ChostAmpel.ino)
 
 Der C-Host und die C5 Ampel müssen im selben vertrauenswürdigen Heimnetz sein. Öffne am C-Host `/track-light`. Trage die dort angezeigte C-Host-Adresse auf der C5 Ampel unter **WLAN → C-Host · Startampel** ein. Speichere dann am C-Host die IPv4-Adresse der Ampel. Beide Geräte merken sich die Zuordnung. Ändert der Router eine Adresse, passe sie am jeweils anderen Gerät an. Ein leeres Adressfeld schaltet die Verbindung ab.
 
-Öffne **Zeitnahme → WLAN-Startampel** und wähle bei leerer Lobby **Rot → Gelb → Grün testen**. Der Test endet mit Grün. Mit **Aus** schaltest du die Leiste aus. Die erste Tuya-3.5-Farbleuchte mit der Rolle **Startampel** zeigt Rot, Gelb und Grün bei 50 % Helligkeit. Beide roten Startphasen bleiben durchgehend rot. Nach Grün erlischt die Leiste. Eine gelbe Flagge hält sie bis zur Freigabe gelb. Die angezeigten Zeiten schließen die jeweilige Rückmeldung ein. Maßgeblich für den Start bleibt der C-Host.
+Öffne **Zeitnahme → WLAN-Startampel** und wähle bei leerer Lobby **Rot → Gelb → Grün testen**. Der Test endet mit Grün. Mit **Aus** schaltest du die Leiste aus. Die zugeordneten Leuchten folgen dem Profil auf der C5 Ampel. Bei mehreren Leuchten bezieht sich die Rückmeldung auf das erste angenommene Ziel. Die Freigabe kommt vom C-Host.
 
 Mit **Schnelltest · 100 ms** sendet der C-Host nach der Verbindung einmal Rot, Gelb und Grün im Abstand von 100 ms. Die nächste Farbe wartet auf keine Rückmeldung. Ein Strich bedeutet, dass beim nächsten Farbwechsel noch keine Bestätigung vorlag. Die Zeiten im Rennen bleiben unverändert.
+
+### WLAN-Unicast für mehrere Empfänger
+
+Unter **Zeitnahme → WLAN-Unicast** (`/unicast`) kannst du bei leerer Lobby bis zu vier Ziele speichern. Gib pro Zeile eine IPv4-Adresse im selben privaten WLAN, den UDP-Port des Empfängers und ein Profil ein. Der Port ist mit `5017` vorbelegt. Lösche die IP-Adresse und speichere, um ein Ziel abzuschalten.
+
+- **Nur Ampel** sendet die Farbe, die Startphase und den Status der gelben Flagge. Startgelb und eine gelbe Flagge lassen sich getrennt anzeigen.
+- **Display mit Ampel und Renndaten** sendet zusätzlich den Rennstand, Fahrernamen, Fahrzeuge, Rundenzeiten und Live-Ereignisse. Verwende dafür ein vertrauenswürdiges Netz. Die Daten sind unverschlüsselt.
+
+Jede Kombination aus IP-Adresse und Port darf nur einmal vorkommen, auch bei der WLAN-Startampel. Für deren Farbtest und Empfangsbestätigungen verwende weiterhin `/track-light`. Die neuen Ziele erhalten Änderungen und regelmäßig den aktuellen Zustand, auch ohne offenen Browser. Die Paketzähler zeigen Sendeversuche mit erfolgreicher Übergabe an das Netzwerk und Sendefehler. Eine Zustellbestätigung gibt es hier nicht.
 
 ## Zeitnahme und Onlinebetrieb
 

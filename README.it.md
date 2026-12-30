@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · [Español](README.es.md) · **Italiano**
 
-**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host apre la lobby di Carrera HYBRID e registra i tempi sul giro. Guidi l’auto con l’app Carrera e gestisci la gara dal browser di uno smartphone, un tablet o un computer.
 
@@ -22,6 +22,8 @@ Se nessuna rete salvata è disponibile, C-Host crea una rete di configurazione. 
 Scegli la tua rete Wi-Fi o inserisci il **Nome della rete** a mano. Se la ricerca fallisce o non trova reti, l’host la ripete automaticamente una volta. Premi **Cerca di nuovo** per aggiornare l’elenco. Se scegli un’altra rete, il campo della password si svuota.
 
 Per una rete protetta, inserisci la **Password Wi-Fi**. Per una rete aperta, seleziona **Rete aperta senza password**. Se scegli una rete aperta dall’elenco, questa opzione si attiva automaticamente. La password dell’host è separata. Tocca **Connetti** e torna alla rete scelta dopo la conferma della connessione.
+
+Durante la configurazione tramite USB o rete di configurazione, l’host salva la rete solo dopo la connessione e la ricezione di un indirizzo IPv4 valido. Se l’indirizzo non arriva entro otto secondi dalla connessione, l’host lo richiede ancora una volta. La verifica dura al massimo 30 secondi in totale. In caso di errore, le reti salvate restano in memoria.
 
 ## Prima gara
 
@@ -80,7 +82,7 @@ Sulla pista libera conta tutti i riferimenti, incluso il traguardo. L’uso di p
 
 ## Auto e soste ai box
 
-- **Guida** · In **Impostazioni di guida**, configura la modalità di guida, gli aiuti e i consumi. Con **Consenti impostazioni di guida individuali**, i piloti possono configurare l’auto nell’app. Un profilo caricato diventa attivo quando premi **Salva**. Se modifichi e salvi le impostazioni di guida, i piloti vengono scollegati. Possono rientrare subito.
+- **Guida** · In **Impostazioni di guida**, configura la modalità di guida, gli aiuti e i consumi. Con **Consenti impostazioni di guida individuali**, i piloti possono configurare l’auto nell’app. Un profilo caricato diventa attivo quando premi **Salva**. Se modifichi e salvi le impostazioni di guida, i piloti vengono scollegati. Possono rientrare subito. Per una gara con impostazioni uguali per tutti, disattiva **Consenti impostazioni di guida individuali** e salva gli aiuti richiesti. L’opzione è disattivata per impostazione predefinita. La direzione gara esterna autorizzata può modificarla a lobby vuota o prenotare la modifica per quando l’host sarà libero. L’impostazione resta memorizzata dopo il riavvio.
 - **Avversari automatici** · Prima di autorizzare la partenza, apri **NPC** sul C-Host che ha creato la lobby. Seleziona un telefono collegato, un’auto libera e un avversario. Ripeti per ogni altra auto. Il telefono controlla gli avversari e deve restare collegato. [Il numero dipende dal telefono](https://carrera-toys.com/pages/hybrid-overview). Puoi salvare le assegnazioni in un profilo.
 - **Box** · Per gli avversari automatici servono la corsia box, un firmware dell’auto compatibile e l’usura degli pneumatici o il consumo di carburante attivi. L’[app Carrera](https://carrera-toys.com/pages/hybrid-app) gestisce le soste e le blocca in regime di bandiera gialla. La direzione gara esterna può impostare i consumi, ma non ordinare una singola sosta.
 
@@ -94,15 +96,24 @@ In **Audio** puoi provare la voce, gli annunci e i segnali acustici. Premi **Att
 
 ### Semaforo Wi-Fi
 
-Puoi collegare un solo semaforo C5 alla volta. I tempi indicati misurano la risposta via Wi-Fi. Non indicano quando il cambio di colore diventa visibile.
+Con **WLAN-Startampel** puoi collegare un semaforo C5 con conferma di ricezione. I tempi indicati misurano la risposta via Wi-Fi. Non indicano quando il cambio di colore diventa visibile.
 
 **Costruire un semaforo** · [Comandi e risposte UDP](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.it.md) · [Esempio per ESP32](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/ChostAmpel/ChostAmpel.ino)
 
 Collega il C-Host e il C5 Ampel alla stessa rete domestica fidata. Apri `/track-light` sul C-Host. Inserisci l’indirizzo del C-Host indicato nella pagina in **WLAN → C-Host · Startampel** sul C5 Ampel. Salva l’indirizzo IPv4 del C5 Ampel sul C-Host. Entrambi i dispositivi conservano le impostazioni. Se il router cambia un indirizzo, aggiornalo sull’altro dispositivo. Per disattivare il collegamento salva il campo vuoto.
 
-Con la lobby vuota, apri **Cronometraggio → WLAN-Startampel** e seleziona **Rot → Gelb → Grün testen** per provare rosso, giallo e verde. Il test termina sul verde. Premi **Aus** per spegnere la luce. La prima luce RGB Tuya 3.5 con il ruolo **Startampel** mostra rosso, giallo e verde al 50% di luminosità. Resta rossa durante entrambe le fasi rosse e si spegne dopo il verde. Con la bandiera gialla rimane gialla fino alla ripresa della gara. I tempi indicati includono la risposta. Il C-Host determina l’istante della partenza.
+Con la lobby vuota, apri **Cronometraggio → WLAN-Startampel** e seleziona **Rot → Gelb → Grün testen** per provare rosso, giallo e verde. Il test termina sul verde. Premi **Aus** per spegnere la luce. Le luci assegnate seguono il profilo del semaforo C5. Se ci sono più luci, la conferma riguarda la prima destinazione accettata. Il C-Host dà il via.
 
 Dopo la connessione, **Schnelltest · 100 ms** invia una sola sequenza di rosso, giallo e verde a intervalli di 100 ms senza attendere la conferma del colore precedente. Un trattino indica che al cambio di colore la conferma era ancora in attesa. I tempi di gara restano invariati.
+
+### Unicast Wi-Fi per più ricevitori
+
+Con la lobby vuota, apri **Cronometraggio → Unicast Wi-Fi** (`/unicast`) per salvare fino a quattro destinazioni. Per ogni riga inserisci un indirizzo IPv4 della stessa sottorete Wi-Fi privata, la porta UDP del ricevitore (predefinita `5017`) e un profilo. Cancella l’indirizzo IP e salva per disattivare la riga.
+
+- **Solo semaforo** invia il colore, la fase di partenza e lo stato della bandiera gialla. Puoi distinguere la luce gialla alla partenza dalla bandiera gialla.
+- **Display con semaforo e dati gara** invia anche lo stato della gara, i nomi dei piloti, i veicoli, i tempi sul giro e gli eventi in diretta. Usa una rete fidata. I dati non sono cifrati.
+
+Ogni combinazione di indirizzo e porta deve essere unica, anche per il semaforo di partenza dedicato. Per la prova dei colori e le conferme continua a usare `/track-light`. Le nuove destinazioni ricevono le variazioni e lo stato aggiornato a intervalli regolari anche con il browser chiuso. I contatori indicano i pacchetti accettati dal sistema di rete e gli errori di invio. Non confermano la ricezione.
 
 ## Cronometraggio e gare online
 

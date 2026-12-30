@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English** · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host opens a Carrera HYBRID lobby and records lap times. Drive your car with the Carrera app. Use a browser on a phone, tablet or computer to run the race.
 
@@ -22,6 +22,8 @@ If no saved network is available, C-Host creates a setup network. In a trusted l
 Select your Wi-Fi network or enter the **Network name** manually. If the scan fails or finds no networks, the host automatically tries again once. Use **Scan again** to refresh the list. Selecting a different network clears the password field.
 
 For a protected network, enter the **Wi-Fi password**. For an open network, select **Open network without a password**. Selecting an open network from the list checks this option automatically. The host password is separate. Tap **Connect** and switch back to the chosen network once the connection is confirmed.
+
+During USB or setup network configuration, the host saves a network only after connecting and obtaining a usable IPv4 address. If no address arrives within eight seconds of joining, it requests one again once. The check takes up to 30 seconds in total. A failed check leaves saved networks intact.
 
 ## Your first race
 
@@ -80,7 +82,7 @@ On a free track, count all targets, including the finish line. Multiple targets 
 
 ## Cars and pit stops
 
-- **Driving** · In **Driving settings**, choose the driving mode, assists and consumption settings. With **Allow individual driving settings**, drivers can set up their cars in the app. A loaded profile takes effect when you select **Save**. Saving changed driving settings disconnects drivers. They can rejoin immediately.
+- **Driving** · In **Driving settings**, choose the driving mode, assists and consumption settings. With **Allow individual driving settings**, drivers can set up their cars in the app. A loaded profile takes effect when you select **Save**. Saving changed driving settings disconnects drivers. They can rejoin immediately. For a challenge with the same settings for everyone, turn off **Allow individual driving settings** and save the required assists. The switch is off by default. An authorised external race director can change it with an empty lobby or queue the change until the host is idle. The setting survives a restart.
 - **Computer opponents** · Before authorising the start, open **NPC** on the C-Host that created the lobby. Select a connected phone, an available car and an opponent. Repeat for each additional car. The phone controls the opponents and must stay connected. [Capacity depends on the phone](https://carrera-toys.com/en-eu/pages/overview-page-hybrid-overview). You can save the assignments as a profile.
 - **Pit stops** · Computer opponents need a pit lane, compatible car firmware and either tyre wear or fuel consumption enabled. The [Carrera app](https://carrera-toys.com/en-uk/pages/landing-page-hybrid-app) manages stops and blocks them under a yellow flag. External race control can set consumption but cannot trigger an individual stop.
 
@@ -94,15 +96,24 @@ In **Audio**, test the voice, announcements and tones. On the device that should
 
 ### Wi-Fi start lights
 
-You can connect one C5 start light unit at a time. The times shown measure the Wi-Fi response. They do not tell you when the light visibly changes colour.
+**WLAN-Startampel** supports one C5 start light unit with acknowledgements. The times shown measure the Wi-Fi response. They do not tell you when the light visibly changes colour.
 
 **Build your own lights** · [UDP commands and replies](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.en.md) · [ESP32 example](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/ChostAmpel/ChostAmpel.ino)
 
 Connect the C-Host and the C5 Ampel to the same trusted home network. Open `/track-light` on the C-Host. Enter the displayed C-Host address under **WLAN → C-Host · Startampel** on the C5 Ampel. Save the C5 Ampel’s IPv4 address on the C-Host. Both devices remember the settings. If the router changes an address, update it on the other device. Save an empty address to disable the connection.
 
-Under **Timing → WLAN-Startampel**, select **Rot → Gelb → Grün testen** with the lobby empty to test red, yellow and green. The test stops on green. Select **Aus** to turn the light off. The first Tuya 3.5 RGB light assigned to **Startampel** shows red, yellow and green at 50% brightness. It stays red across both red stages and turns off after green. A yellow flag keeps it yellow until racing resumes. The times shown include the replies. The C-Host determines the actual start.
+Under **Timing → WLAN-Startampel**, select **Rot → Gelb → Grün testen** with the lobby empty to test red, yellow and green. The test stops on green. Select **Aus** to turn the light off. The assigned lights follow the profile on the C5 unit. With multiple lights, the acknowledgement refers to the first accepted target. C-Host controls the start.
 
 **Schnelltest · 100 ms** sends red, yellow and green once at 100 ms intervals after connecting. Each colour is sent without waiting for the previous reply. A dash means confirmation was still pending at the next change. Race timing stays unchanged.
+
+### Wi-Fi unicast for multiple receivers
+
+With an empty lobby, open **Timing → Wi-Fi unicast** (`/unicast`) to save up to four destinations. For each row enter an IPv4 address on the same private Wi-Fi subnet, the receiver’s UDP port (default `5017`) and a profile. Clear the IP address and save to disable that row.
+
+- **Light only** sends the colour, start phase and yellow flag status. You can distinguish yellow during the start from a yellow flag.
+- **Display with light and race data** also sends race status, driver names, vehicles, lap times and live events. Use a trusted network. The data is unencrypted.
+
+Use each address and port combination only once, including the dedicated start light. Keep using `/track-light` for its colour test and acknowledgements. The new destinations receive changes and regular state updates even with the browser closed. The counters show packets accepted by the network stack and send errors. They cannot confirm delivery.
 
 ## Timing and online racing
 

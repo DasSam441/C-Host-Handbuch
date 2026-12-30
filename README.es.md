@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · **Español** · [Italiano](README.it.md)
 
-**Firmware 0.2.187** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.188** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host abre la sala de Carrera HYBRID y registra los tiempos por vuelta. Conduces el coche desde la aplicación de Carrera y diriges la carrera desde el navegador de un móvil, una tableta o un ordenador.
 
@@ -22,6 +22,8 @@ Si ninguna red guardada está disponible, C-Host crea una red de configuración.
 Elige tu red Wi-Fi o escribe el **Nombre de la red** a mano. Si la búsqueda falla o no encuentra redes, el host la repite una vez automáticamente. Pulsa **Volver a buscar** para actualizar la lista. Si eliges otra red, se borra la contraseña del formulario.
 
 Para una red protegida, introduce la **Contraseña de la red Wi-Fi**. Para una red abierta, marca **Red abierta sin contraseña**. Esta opción se marca automáticamente al elegir una red abierta de la lista. La contraseña del host es independiente. Pulsa **Conectar** y vuelve a la red elegida cuando se confirme la conexión.
+
+Durante la configuración por USB o mediante la red de configuración, el anfitrión solo guarda el acceso si logra conectarse y obtiene una dirección IPv4 válida. Si pasan ocho segundos desde la conexión sin recibir la dirección, la solicita una vez más. La comprobación dura hasta 30 segundos en total. Si falla, las redes guardadas se conservan.
 
 ## Primera carrera
 
@@ -80,7 +82,7 @@ En pista libre, cuenta todas las marcas, incluida la meta. El uso de varias marc
 
 ## Coches y paradas en boxes
 
-- **Conducción** · En **Ajustes de conducción**, configura el modo de conducción, las ayudas y el consumo. Con **Permitir ajustes de conducción individuales**, los pilotos pueden configurar el coche en la aplicación. Un perfil cargado se aplica al pulsar **Guardar**. Si cambias los ajustes de conducción y los guardas, los pilotos se desconectan. Pueden volver a entrar de inmediato.
+- **Conducción** · En **Ajustes de conducción**, configura el modo de conducción, las ayudas y el consumo. Con **Permitir ajustes de conducción individuales**, los pilotos pueden configurar el coche en la aplicación. Un perfil cargado se aplica al pulsar **Guardar**. Si cambias los ajustes de conducción y los guardas, los pilotos se desconectan. Pueden volver a entrar de inmediato. Para una competición con ajustes comunes, desactiva **Permitir ajustes de conducción individuales** y guarda las ayudas requeridas. La opción viene desactivada. La dirección de carrera externa autorizada puede cambiarla con la sala vacía o programar el cambio para cuando el host quede libre. El ajuste se conserva al reiniciar.
 - **Rivales automáticos** · Antes de autorizar la salida, abre **NPC** en el C-Host que creó la sala. Selecciona un móvil conectado, un coche libre y un rival. Repite el proceso con los demás coches. El móvil controla a los rivales y debe seguir conectado. [La cantidad depende del móvil](https://carrera-toys.com/pages/hybrid-overview). Puedes guardar las asignaciones en un perfil.
 - **Boxes** · Los rivales automáticos necesitan un carril de boxes, firmware compatible en el coche y desgaste de neumáticos o consumo de combustible activado. La [aplicación de Carrera](https://carrera-toys.com/pages/hybrid-app) gestiona las paradas y las bloquea con bandera amarilla. La dirección externa puede configurar el consumo, pero no ordenar una parada individual.
 
@@ -94,15 +96,24 @@ En **Audio** puedes probar la voz, los avisos y los tonos. Pulsa **Activar sonid
 
 ### Semáforo wifi
 
-Puedes conectar un solo semáforo C5 a la vez. Los tiempos indicados miden la respuesta por wifi. No indican cuándo se ve el cambio de color.
+Con **WLAN-Startampel** puedes conectar un semáforo C5 con confirmación de recepción. Los tiempos indicados miden la respuesta por wifi. No indican cuándo se ve el cambio de color.
 
 **Construye tu propio semáforo** · [Comandos y respuestas UDP](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/README.es.md) · [Ejemplo para ESP32](https://github.com/DasSam441/Chost-Dev-Paket/blob/main/ChostAmpel/ChostAmpel.ino)
 
 Conecta el C-Host y el C5 Ampel a la misma red doméstica de confianza. Abre `/track-light` en el C-Host. Introduce la dirección del C-Host que aparece en esa página en **WLAN → C-Host · Startampel** del C5 Ampel. Guarda la dirección IPv4 del C5 Ampel en el C-Host. Ambos dispositivos conservan los ajustes. Si el router cambia una dirección, actualízala en el otro dispositivo. Para desactivar la conexión, guarda el campo vacío.
 
-Con la sala vacía, abre **Cronometraje → WLAN-Startampel** y pulsa **Rot → Gelb → Grün testen** para probar el rojo, el amarillo y el verde. La prueba termina en verde. Pulsa **Aus** para apagar la luz. La primera luz RGB Tuya 3.5 con la función **Startampel** muestra rojo, amarillo y verde al 50 % de brillo. Se mantiene roja durante las dos fases rojas y se apaga después del verde. Con bandera amarilla permanece amarilla hasta que se reanuda la carrera. Los tiempos incluyen la respuesta. El C-Host determina el momento de la salida.
+Con la sala vacía, abre **Cronometraje → WLAN-Startampel** y pulsa **Rot → Gelb → Grün testen** para probar el rojo, el amarillo y el verde. La prueba termina en verde. Pulsa **Aus** para apagar la luz. Las luces asignadas siguen el perfil del semáforo C5. Si hay varias, la confirmación corresponde al primer destino aceptado. El C-Host da la salida.
 
 **Schnelltest · 100 ms** envía una sola secuencia de rojo, amarillo y verde a intervalos de 100 ms tras conectar. Cada color se envía sin esperar la respuesta anterior. Un guion indica que la confirmación seguía pendiente al cambiar de color. La prueba no cambia los tiempos de carrera.
+
+### Unidifusión wifi para varios receptores
+
+Con la sala vacía, abre **Cronometraje → Unidifusión wifi** (`/unicast`) para guardar hasta cuatro destinos. En cada fila indica una dirección IPv4 de la misma subred wifi privada, el puerto UDP del receptor (`5017` por defecto) y un perfil. Borra la dirección IP y guarda los cambios para desactivar esa fila.
+
+- **Solo semáforo** envía el color, la fase de salida y el estado de la bandera amarilla. Puedes distinguir la luz amarilla de salida de la bandera amarilla.
+- **Pantalla con semáforo y datos de carrera** también envía el estado de la carrera, nombres de pilotos, vehículos, tiempos de vuelta y eventos en directo. Usa una red de confianza. Los datos no están cifrados.
+
+Cada combinación de dirección y puerto debe ser única, incluido el semáforo de salida dedicado. Para probar sus colores y recibir confirmaciones sigue usando `/track-light`. Los nuevos destinos reciben los cambios y actualizaciones periódicas del estado incluso con el navegador cerrado. Los contadores muestran los paquetes aceptados por el sistema de red y los errores de envío. No confirman la recepción.
 
 ## Cronometraje y carreras en línea
 
