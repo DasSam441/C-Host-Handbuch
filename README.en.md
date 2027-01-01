@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English** · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host opens a Carrera HYBRID lobby and records lap times. Drive your car with the Carrera app. Use a browser on a phone, tablet or computer to run the race.
 
@@ -96,7 +96,17 @@ If you are the only human driver and get eliminated, keep your phone connected. 
 
 In **Race Monitor**, select **Yellow flag**. The race clock keeps running. Select **Clear yellow flag** to resume immediately or after the optional restart lights. Configure the lights in **Race settings** before the race.
 
+Select a driver’s row in **Race Monitor** to open the **Cockpit** below the table. It shows position, the difference between the last lap and the driver’s best lap, race time, lap and gaps ahead and behind. Practice gaps compare best laps. A dash means no value is available. Use **Compact** or **Expand** to resize the cockpit. Select another driver to switch. Select the same row, × or Esc to close it.
+
 In **Audio**, test the voice, announcements and tones. On the device that should play them, select **Enable sound**. If your browser blocks playback, select **Allow sound**. An audio test alone does not switch on live announcements.
+
+Open one of the six sections in **Audio**. In **Audio profiles**, choose **Default**, **Practice** or **Race with NPCs**. Switch between profiles to edit each one separately. **Save** stores all changes and the selected profile in this browser. Your previous settings are in **Default**.
+
+- In **Voice and volume**, use the slider or − and + to change speech rate from 0.50× to 1.50× in steps of 0.01. Available voices depend on the browser.
+- In **Race announcements and start lights**, enable the start, halfway, last lap or minute, finish, podium, yellow and green flags separately. Green follows the actual restart. The podium announcement reads out the official top three once. Adjust the start sound separately.
+- In **Lap times and best laps**, choose every lap, personal bests, race bests or your personal bests plus race bests by all drivers. NPCs count towards the fastest lap.
+- In **Positions and gaps**, set your position, gap ahead and lead over the car behind independently to off, every lap or every 5, 10, 15, 20, 25 or 30 laps. In shared-start lap and timed races, times are compared at the same finish line crossing. The lead announcement may come later. Position changes and confirmed lapping have separate switches.
+- For lap times, position changes, lapping and events in **Penalties and track warnings**, set tones and speech separately for your cars and other cars. Your cars are those driven by humans on this host. NPCs always count as other cars. With speech enabled, open the announcement text to select the driver’s or vehicle’s name.
 
 ### Wi-Fi start lights
 

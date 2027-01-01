@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · [Español](README.es.md) · **Italiano**
 
-**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host apre la lobby di Carrera HYBRID e registra i tempi sul giro. Guidi l’auto con l’app Carrera e gestisci la gara dal browser di uno smartphone, un tablet o un computer.
 
@@ -96,7 +96,17 @@ Se sei l’unico pilota umano e vieni eliminato, lascia il telefono collegato. U
 
 Premi **Bandiera gialla** in **Monitor di gara**. Il cronometro di gara continua a scorrere. Con **Revoca la bandiera gialla** la gara riprende subito oppure dopo il semaforo di ripartenza. Configura il semaforo in **Impostazioni di gara** prima della gara.
 
+Tocca la riga di un pilota in **Monitor di gara** per aprire l’**Abitacolo** sotto la tabella. Mostra posizione, differenza tra l’ultimo giro e il miglior giro del pilota, tempo di gara, giro e distacchi da chi precede e chi segue. In allenamento si confrontano i migliori giri. Un trattino indica un dato mancante. Cambia dimensione con **Compatto** o **Espandi**. Tocca un altro pilota per cambiare o la stessa riga, × o Esc per chiudere.
+
 In **Audio** puoi provare la voce, gli annunci e i segnali acustici. Premi **Attiva l’audio** sul dispositivo che deve riprodurli. Se il browser blocca l’audio, premi **Consenti l’audio**. Una prova audio da sola non attiva gli annunci in diretta.
+
+Apri una delle sei sezioni di **Audio**. In **Profili audio**, scegli **Predefinito**, **Allenamento** o **Gara con NPC**. Puoi passare da un profilo all’altro e modificarli singolarmente. **Salva** memorizza le modifiche a tutti i profili e la selezione in questo browser. Le impostazioni precedenti si trovano in **Predefinito**.
+
+- In **Voce e volume**, regola la velocità della voce con il cursore o con − e + da 0,50× a 1,50× a passi di 0,01. Le voci disponibili dipendono dal browser.
+- In **Annunci di gara e semaforo di partenza**, attiva separatamente partenza, metà gara, ultimo giro o minuto, arrivo, podio e bandiere gialla e verde. La bandiera verde viene annunciata alla ripresa effettiva. Il podio annuncia una volta i primi tre classificati ufficiali. Regola il suono di partenza separatamente.
+- In **Tempi sul giro e migliori giri**, scegli ogni giro, migliori tempi personali, migliori tempi in gara o i tuoi migliori tempi insieme ai migliori in gara di tutti i piloti. Anche gli NPC contano per il giro più veloce.
+- In **Posizioni e distacchi**, imposta separatamente posizione, distacco dall’auto davanti e vantaggio sull’auto dietro. Disattiva ogni annuncio oppure scegli ogni giro o ogni 5, 10, 15, 20, 25 o 30 giri. Nelle gare a giri o a tempo con partenza simultanea si confrontano i tempi allo stesso passaggio sul traguardo. Il vantaggio può quindi essere annunciato più tardi. I cambi di posizione e i doppiaggi confermati hanno interruttori separati.
+- Per tempi sul giro, cambi di posizione, doppiaggi ed eventi in **Penalità e avvisi in pista**, regola suono e voce separatamente per le tue auto e quelle degli altri. Le tue auto sono quelle dei piloti umani di questo host. Gli NPC contano sempre come altre auto. Con la voce attiva, apri il testo dell’annuncio per scegliere il nome del pilota o del veicolo.
 
 ### Semaforo Wi-Fi
 

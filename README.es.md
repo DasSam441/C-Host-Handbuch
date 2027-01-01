@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · **Español** · [Italiano](README.it.md)
 
-**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host abre la sala de Carrera HYBRID y registra los tiempos por vuelta. Conduces el coche desde la aplicación de Carrera y diriges la carrera desde el navegador de un móvil, una tableta o un ordenador.
 
@@ -96,7 +96,17 @@ Si eres el único piloto humano y quedas eliminado, mantén el móvil conectado.
 
 Pulsa **Bandera amarilla** en **Monitor de carrera**. El reloj sigue corriendo. Con **Retirar la bandera amarilla**, la carrera se reanuda de inmediato o tras el semáforo de relanzamiento. Configura el semáforo en **Ajustes de carrera** antes de la carrera.
 
+Pulsa la fila de un piloto en **Monitor de carrera** para abrir la **Cabina** debajo de la tabla. Verás la posición, la diferencia entre la última vuelta y la mejor del piloto, el tiempo de carrera, la vuelta y las diferencias con los coches de delante y de detrás. En entrenamiento se comparan las mejores vueltas. Un guion indica que falta el dato. Cambia el tamaño con **Compacto** o **Ampliar**. Pulsa otro piloto para cambiar o la misma fila, × o Esc para cerrar.
+
 En **Audio** puedes probar la voz, los avisos y los tonos. Pulsa **Activar sonido** en el dispositivo que vaya a reproducirlos. Si el navegador bloquea el audio, pulsa **Permitir sonido**. Una prueba de sonido por sí sola no activa los avisos en directo.
+
+Abre una de las seis secciones de **Audio**. En **Perfiles de audio**, elige **Predeterminado**, **Entrenamiento** o **Carrera con NPC**. Puedes cambiar de perfil y editar cada uno por separado. **Guardar** conserva todos los cambios y la selección en este navegador. Tus ajustes anteriores están en **Predeterminado**.
+
+- En **Voz y volumen**, ajusta la velocidad de voz con el control deslizante o con − y + entre 0,50× y 1,50× en pasos de 0,01. Las voces disponibles dependen del navegador.
+- En **Avisos de carrera y semáforo de salida**, activa por separado el inicio, la mitad, la última vuelta o minuto, el final, el podio y las banderas amarilla y verde. La bandera verde se anuncia cuando se reanuda la carrera. El podio anuncia una sola vez los tres primeros puestos oficiales. El sonido de salida se ajusta aparte.
+- En **Tiempos de vuelta y mejores vueltas**, elige cada vuelta, mejores tiempos personales, mejores tiempos de carrera o tus mejores tiempos junto con los récords de carrera de todos los pilotos. Los NPC cuentan para la vuelta rápida.
+- En **Posiciones y diferencias**, configura por separado la posición, la distancia al coche de delante y la ventaja sobre el de detrás. Desactiva cada aviso o elige cada vuelta o cada 5, 10, 15, 20, 25 o 30 vueltas. En carreras por vueltas o por tiempo con salida conjunta se comparan los tiempos al cruzar la meta en la misma vuelta. El aviso de ventaja puede llegar después. Los cambios de posición y los doblajes confirmados se activan por separado.
+- Para los tiempos de vuelta, cambios de posición, doblajes y eventos de **Sanciones y avisos de pista**, ajusta el sonido y la voz por separado para coches propios y ajenos. Los propios son los de los pilotos humanos de este host. Los NPC siempre cuentan como ajenos. Activa la voz y abre el texto del aviso para elegir el nombre del piloto o del vehículo.
 
 ### Semáforo wifi
 

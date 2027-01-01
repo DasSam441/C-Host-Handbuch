@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.189** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
 
 Der C-Host eröffnet die Lobby für Carrera HYBRID und wertet die Runden aus. Du steuerst dein Auto mit der Carrera-App. Die Rennleitung bedienst du im Browser auf einem Handy, Tablet oder Computer.
 
@@ -96,7 +96,17 @@ Scheidest du als einziger Mensch aus, bleib mit deinem Handy verbunden. Ein ange
 
 Im **Race Monitor** setzt du **Gelbe Flagge**. Die Rennuhr läuft weiter. Mit **Gelbe Flagge aufheben** gibst du das Rennen sofort oder nach der optionalen Neustartampel wieder frei. Stelle die Ampel vor dem Rennen unter **Renneinstellungen** ein.
 
+Tippe im **Race Monitor** auf eine Fahrerzeile. Unter der Tabelle öffnet sich das **Cockpit** mit Position, Differenz der letzten Runde zur eigenen Bestzeit, Rennzeit, Runde und den Abständen nach vorn und hinten. Im Training vergleichen die Abstände die Bestzeiten. Ein Strich steht für einen fehlenden Wert. Mit **Kompakt** und **Vergrößern** wechselst du die Größe. Tippe auf einen anderen Fahrer, um zu wechseln. Die gleiche Zeile, das × oder die Esc-Taste schließen das Cockpit.
+
 Unter **Audio** kannst du Stimme, Ansagen und Signaltöne testen. Tippe auf dem Gerät, das die Ansagen abspielen soll, auf **Ton einschalten**. Bei einer Browsersperre tippe auf **Ton freigeben**. Ein Hörtest allein aktiviert die laufenden Ansagen nicht.
+
+Öffne unter **Audio** jeweils einen der sechs Bereiche. Unter **Audioprofile** wählst du **Standard**, **Training** oder **Rennen mit NPCs**. Du kannst zwischen den Profilen wechseln und sie einzeln anpassen. **Speichern** sichert alle Änderungen und die Profilauswahl in diesem Browser. Deine bisherigen Einstellungen findest du unter **Standard**.
+
+- Unter **Stimme und Lautstärke** stellst du das Sprechtempo mit dem Regler oder mit − und + von 0,50× bis 1,50× in Schritten von 0,01 ein. Die verfügbaren Stimmen hängen vom Browser ab.
+- Unter **Rennansagen und Startampel** schaltest du Start, Halbzeit, letzte Runde oder letzte Minute, Ziel, Siegerehrung sowie Gelb und Grün einzeln ein. Grün folgt auf die tatsächliche Freigabe. Die Siegerehrung nennt die offiziell gewerteten Plätze 1 bis 3 einmal. Den Ampelton regelst du separat.
+- Unter **Rundenzeiten und Bestzeiten** wählst du jede Runde, persönliche Bestzeiten, Rennbestzeiten oder die Kombination aus eigenen Bestzeiten und Rennbestzeiten aller Fahrer. Auch NPCs zählen für die Rennbestzeit.
+- Unter **Positionen und Abstände** wählst du für Position, Abstand nach vorn und Vorsprung nach hinten getrennt **Aus**, **Jede Runde** oder alle 5, 10, 15, 20, 25 oder 30 Runden. Im gemeinsamen Runden- oder Zeitrennen vergleicht der Browser die Zeiten beim Überqueren der Ziellinie in derselben Runde. Die Ansage des Vorsprungs kann deshalb später kommen. Positionswechsel und bestätigte Überrundungen haben eigene Schalter.
+- Für Rundenzeiten, Positionswechsel, Überrundungen und die Ereignisse unter **Strafen und Streckenwarnungen** stellst du Signalton und Ansage für eigene und andere Autos getrennt ein. Zu den eigenen Autos zählen alle Fahrzeuge, die Menschen an diesem Host steuern. NPCs zählen immer zu den anderen Autos. Öffne bei aktiver Ansage **Ansagetext**, um etwa den Fahrer- oder Fahrzeugnamen auszuwählen.
 
 ### WLAN-Startampel
 
