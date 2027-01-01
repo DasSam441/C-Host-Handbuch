@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English** · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.191** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host opens a Carrera HYBRID lobby and records lap times. Drive your car with the Carrera app. Use a browser on a phone, tablet or computer to run the race.
 
@@ -28,6 +28,8 @@ During USB or setup network configuration, the host saves a network only after c
 If the Wi-Fi list is less than 30 seconds old, the C-Host tries the channel with the strongest matching signal first. This helps when several access points share the same Wi-Fi name, as in a mesh network. The host can still connect to a different access point. It does not keep scanning for a stronger signal while the connection is stable.
 
 If it loses its IPv4 address while still connected to Wi-Fi, it requests a new address once after eight seconds. If it still has no address after 20 seconds, it tries to reconnect to a saved network.
+
+If IPv6 was enabled, C-Host automatically requests it again when it reconnects to Wi-Fi. You can still use the local IPv4 address. The network determines whether a global IPv6 address is available. Once the two hosts are connected, check **Online multiplayer → Host diagnostics → Network path** to see whether they use IPv4 or IPv6.
 
 ## Your first race
 

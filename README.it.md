@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · [Español](README.es.md) · **Italiano**
 
-**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.191** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host apre la lobby di Carrera HYBRID e registra i tempi sul giro. Guidi l’auto con l’app Carrera e gestisci la gara dal browser di uno smartphone, un tablet o un computer.
 
@@ -28,6 +28,8 @@ Durante la configurazione tramite USB o rete di configurazione, l’host salva l
 Se l’elenco delle reti Wi-Fi è stato aggiornato da meno di 30 secondi, il C-Host prova prima il canale con il segnale più forte per la rete scelta. Questo aiuta quando più punti di accesso condividono lo stesso nome di rete, come nelle reti mesh. L’host può comunque collegarsi a un altro punto di accesso. Quando la connessione è stabile, non cerca di continuo un segnale più forte.
 
 Se perde l’indirizzo IPv4 ma resta connesso al Wi-Fi, lo richiede una sola volta dopo otto secondi. Se dopo 20 secondi non ha ancora un indirizzo, prova a riconnettersi a una rete salvata.
+
+Se IPv6 era attivo, C-Host lo richiede di nuovo automaticamente quando si riconnette al Wi-Fi. Puoi continuare a usare l’indirizzo IPv4 locale. La disponibilità di un indirizzo IPv6 globale dipende dalla rete. Una volta connessi i due host, consulta **Multigiocatore online → Diagnostica host → Percorso di rete** per vedere se usano IPv4 o IPv6.
 
 ## Prima gara
 

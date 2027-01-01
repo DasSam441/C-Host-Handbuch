@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.191** · [SilentServer](https://silentserver.eu/chost/)
 
 Der C-Host eröffnet die Lobby für Carrera HYBRID und wertet die Runden aus. Du steuerst dein Auto mit der Carrera-App. Die Rennleitung bedienst du im Browser auf einem Handy, Tablet oder Computer.
 
@@ -28,6 +28,8 @@ Bei der Einrichtung über USB oder das Einrichtungsnetz speichert der Host den Z
 Ist die WLAN-Liste weniger als 30 Sekunden alt, probiert der C-Host zuerst den Kanal mit dem stärksten passenden Signal. Das hilft bei mehreren Zugangspunkten mit demselben WLAN-Namen, etwa in einem Mesh. Der Host bleibt frei, sich mit einem anderen Zugangspunkt zu verbinden. Während einer stabilen Verbindung sucht er nicht laufend nach stärkeren Signalen.
 
 Fehlt im Betrieb die IPv4-Adresse, obwohl der Host noch im WLAN angemeldet ist, fordert er nach acht Sekunden einmal eine neue Adresse an. Bleibt die Adresse aus, versucht er nach 20 Sekunden, sich erneut mit einem gespeicherten WLAN zu verbinden.
+
+War IPv6 aktiv, fordert der C-Host es nach der WLAN-Wiederverbindung automatisch wieder an. Die lokale IPv4-Adresse bleibt parallel nutzbar. Ob eine globale IPv6-Adresse verfügbar ist, hängt vom Netz ab. Bei einer bestehenden Verbindung siehst du unter **Online-Multiplayer → Host-Diagnose → Netzweg**, ob die beiden Hosts IPv4 oder IPv6 verwenden.
 
 ## Erstes Rennen
 
