@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English** · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.191** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host opens a Carrera HYBRID lobby and records lap times. Drive your car with the Carrera app. Use a browser on a phone, tablet or computer to run the race.
 
@@ -162,7 +162,7 @@ Practice and qualifying use the best valid lap including that lap’s penalty. T
 
 Open a completed run under **Runs** to review laps, best times and penalties. Select **Download CSV** for further analysis. **Save as PDF** opens your browser’s print dialog. Choose PDF as the destination. After confirmation, **Delete local copy** removes the file from C-Host. A copy already archived at NanoTimer remains available.
 
-An update may be available even if the header already shows **0.2.190**. The revised 0.2.190 (internal sequence 392) includes the IPv6 fix. If you update from the original 0.2.190, the displayed version number stays the same. To check for the fix, open `/firmware` on your C-Host. In the revised 0.2.190, the `sequence` field reads `392`.
+You can update directly from 0.2.190 to **0.2.191** to get the IPv6 fix. To check the installed firmware, open `/firmware` on your C-Host. This release shows `0.2.191` in the `version` field and `393` in the `sequence` field.
 
 Select **Update** when the host is idle. Leave it powered on throughout installation and restart. Check the firmware version at the top afterwards. For USB maintenance, open the [installer](https://silentserver.eu/chost/).
 
