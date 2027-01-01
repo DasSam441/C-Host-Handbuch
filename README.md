@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md) · [Español](README.es.md) · [Italiano](README.it.md)
 
-**Firmware 0.2.191** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
 
 Der C-Host eröffnet die Lobby für Carrera HYBRID und wertet die Runden aus. Du steuerst dein Auto mit der Carrera-App. Die Rennleitung bedienst du im Browser auf einem Handy, Tablet oder Computer.
 
@@ -161,6 +161,8 @@ Im Training und Qualifying zählt beim Host die beste gültige Runde mit ihrer S
 ## Ergebnisse und Updates
 
 Öffne unter **Läufe** einen abgeschlossenen Lauf. Prüfe Runden, Bestzeiten und Strafen. Mit **CSV herunterladen** kannst du die Daten weiterverarbeiten. **Als PDF speichern** öffnet den Druckdialog des Browsers. Wähle dort die PDF-Ausgabe. **Lokal löschen** entfernt nach Bestätigung die Datei auf dem C-Host. Eine bereits bei NanoTimer archivierte Kopie bleibt erhalten.
+
+Auch wenn oben bereits **0.2.190** steht, kann ein Update bereitstehen. Die überarbeitete 0.2.190 mit der internen Folge 392 enthält die IPv6-Korrektur. Bei einem Wechsel von der ersten 0.2.190 bleibt die angezeigte Versionsnummer gleich. Um die Korrektur zu prüfen, öffne auf deinem C-Host den Pfad `/firmware`. Bei der überarbeiteten 0.2.190 steht im Feld `sequence` der Wert `392`.
 
 Starte **Update** erst bei freiem Host. Lass das Gerät während Installation und Neustart eingeschaltet. Prüfe danach die Firmwareversion in der Kopfzeile. Für Wartung per USB öffne den [Installer](https://silentserver.eu/chost/).
 

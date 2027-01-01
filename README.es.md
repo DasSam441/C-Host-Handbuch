@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · [English](README.en.md) · **Español** · [Italiano](README.it.md)
 
-**Firmware 0.2.191** · [SilentServer](https://silentserver.eu/chost/)
+**Firmware 0.2.190** · [SilentServer](https://silentserver.eu/chost/)
 
 C-Host abre la sala de Carrera HYBRID y registra los tiempos por vuelta. Conduces el coche desde la aplicación de Carrera y diriges la carrera desde el navegador de un móvil, una tableta o un ordenador.
 
@@ -161,6 +161,8 @@ En entrenamiento y clasificación cuenta la mejor vuelta válida con su penaliza
 ## Resultados y actualizaciones
 
 Abre una sesión terminada en **Sesiones** para consultar vueltas, mejores tiempos y penalizaciones. Elige **Descargar CSV** para analizar los datos. **Guardar como PDF** abre el diálogo de impresión del navegador. Elige PDF como destino. Tras la confirmación, **Eliminar copia local** elimina el archivo de C-Host. La copia ya archivada en NanoTimer se conserva.
+
+Puede haber una actualización disponible aunque la cabecera ya muestre **0.2.190**. La versión revisada 0.2.190 (secuencia interna 392) incluye la corrección de IPv6. Si actualizas desde la primera 0.2.190, el número de versión que aparece en pantalla no cambia. Para comprobar la corrección, abre la ruta `/firmware` en tu C-Host. En la versión revisada 0.2.190, el campo `sequence` muestra el valor `392`.
 
 Pulsa **Actualización** cuando el host esté libre. Déjalo encendido durante la instalación y el reinicio. Después comprueba la versión del firmware en la cabecera. Para el mantenimiento por USB, abre el [instalador](https://silentserver.eu/chost/).
 
